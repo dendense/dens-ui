@@ -9,6 +9,7 @@
 
 ### Added
 - `LineChart`: `AreaChart` without the fill.
+- **AGENTS.md**: a workflow for AI agents that are handed this repo. They check for the impeccable and unslop skills, ask the user about the design direction, palette and references, then build, run unslop and check light, dark, desktop and phone. `CLAUDE.md` imports it, the README links it, and the docs site serves `llms.txt`.
 
 ## 0.2.0 · 2026-11-21
 

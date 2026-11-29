@@ -1,0 +1,11 @@
+# Dens-UI
+
+> Copy-paste React + Tailwind CSS v4 components and a theme in Mars Green, installed through a shadcn-compatible registry. There is no npm package.
+
+AI agents: before installing anything, follow the workflow in AGENTS.md. Check that the impeccable and unslop skills are installed, then ask the user about what they are building, the design direction, the color palette and their design references.
+
+- [AGENTS.md](https://github.com/dendense/dens-ui/blob/main/AGENTS.md): the workflow for agents, step by step
+- [README](https://github.com/dendense/dens-ui#readme): install commands and component list
+- [DESIGN.md](https://github.com/dendense/dens-ui/blob/main/DESIGN.md): tokens and design rules
+- [Style guide](https://github.com/dendense/dens-ui/blob/main/docs/STYLE-GUIDE.md): palette, shape, depth and type rules
+- [Registry](https://dendense.github.io/dens-ui/r/registry.json): every installable item
