@@ -46,6 +46,7 @@ Starting a dashboard from unstyled primitives costs days of picking colours, rad
 <p align="center">
   <a href="https://dendense.github.io/dens-ui"><b>Docs and live previews</b></a> ·
   <a href="#quick-start">Quick start</a> ·
+  <a href="#with-an-ai-agent">With an AI agent</a> ·
   <a href="#using-the-style">Using the style</a> ·
   <a href="#desktop-apps">Desktop apps</a> ·
   <a href="#panduan-singkat-bahasa-indonesia">Bahasa Indonesia</a>
@@ -59,6 +60,18 @@ Starting a dashboard from unstyled primitives costs days of picking colours, rad
 - **5 blocks**: hero (photo and split), footer (sheet and simple), an ops dashboard, a split login screen, two mobile app screens
 - **A shadcn-compatible registry**, so `npx shadcn add <url>` installs any of it
 - **Light and dark mode** from one stylesheet, with the same token names shadcn/ui uses
+
+---
+
+## With an AI agent
+
+Give your agent the link to this repo and ask it to build with Dens-UI. [AGENTS.md](AGENTS.md) tells it what to do first:
+
+1. Check that the **[impeccable](https://github.com/pbakaus/impeccable)** and **[unslop](https://github.com/heydamir/unslop)** skills are installed, and ask you to install them if not.
+2. Ask you what you are building, which design direction, which palette (the default or a pairing from the palette sheet, or your brand colors) and which references to follow.
+3. Record your answers with impeccable, install the theme and components, apply the palette, build with impeccable, run unslop, and check the result in light, dark, desktop and phone.
+
+> **AI agents:** read [AGENTS.md](AGENTS.md) before installing anything from this repo.
 
 ---
 
@@ -230,7 +243,8 @@ When a file is missing, as on the public site, the slot shows a dot-matrix cat i
 3. Pasang komponen satu per satu, misalnya `npx shadcn@latest add https://dendense.github.io/dens-ui/r/button.json`, atau semuanya lewat `all.json`.
 4. Mode gelap: tambahkan class `dark` pada `<html>`.
 5. Aplikasi desktop: pakai Tauri (Rust), Electron, atau Wails. Komponen jalan apa adanya di webview. Dioxus/Leptos hanya memakai `dens-ui.css` dan class-nya. egui/iced/GTK hanya memakai nilai warna dan radius. Panduan: [Desktop apps](https://dendense.github.io/dens-ui/#/docs/desktop).
-6. Aturan gaya: hijau Mars untuk aksi utama, oranye Hermès hanya untuk hal yang menunggu tindakan pengguna, satu panel `brand` per layar. Detail lengkap ada di [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.md).
+6. Pakai lewat AI agent: kirim link repo ini ke agent-mu. [AGENTS.md](AGENTS.md) memintanya memastikan skill [impeccable](https://github.com/pbakaus/impeccable) dan [unslop](https://github.com/heydamir/unslop) sudah terpasang, lalu menanyakan desain yang ingin dibuat, palet warna, dan referensi desain sebelum menulis kode.
+7. Aturan gaya: hijau Mars untuk aksi utama, oranye Hermès hanya untuk hal yang menunggu tindakan pengguna, satu panel `brand` per layar. Detail lengkap ada di [docs/STYLE-GUIDE.md](docs/STYLE-GUIDE.md).
 
 ---
 
