@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 · 2026-12-11
 
 ### Changed
 - **Chart**: `CandlestickChart` and `AreaChart` now draw through [TradingView Lightweight Charts™](https://github.com/tradingview/lightweight-charts) (Apache-2.0), themed from the Dens-UI tokens. Colours and font are re-read on every light/dark switch, the canvas resizes with its container and is freed on unmount. The candlestick chart pans and zooms by drag and pinch; the mouse wheel and vertical swipes keep scrolling the page. Readout, legend, keyboard navigation and the hidden data table work as before.
