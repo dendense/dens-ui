@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://dendense.github.io/dens-ui"><img alt="version v0.2.0" src="https://img.shields.io/badge/version-v0.2.0-008C8D"></a>
   <a href="https://github.com/dendense/dens-ui/actions/workflows/deploy.yml"><img alt="docs deploy" src="https://img.shields.io/github/actions/workflow/status/dendense/dens-ui/deploy.yml?branch=main&label=docs&logo=github"></a>
-  <img alt="30 components" src="https://img.shields.io/badge/components-30-008C8D">
+  <img alt="31 components" src="https://img.shields.io/badge/components-31-008C8D">
   <img alt="React 19 · Tailwind CSS v4 · Radix" src="https://img.shields.io/badge/React%2019%20%C2%B7%20Tailwind%20v4%20%C2%B7%20Radix-0b3289">
   <a href="#quick-start"><img alt="shadcn registry" src="https://img.shields.io/badge/shadcn-registry-FF8A00"></a>
   <img alt="light and dark" src="https://img.shields.io/badge/theme-light%20%2B%20dark-566361">
@@ -54,9 +54,9 @@ Starting a dashboard from unstyled primitives costs days of picking colours, rad
 
 ## What's inside
 
-- **30 components**: Button, Badge, Card, Post Card, Input, Textarea, Label, Checkbox, Switch, Radio Group, Select, Slider, Tabs, Dialog, Dropdown Menu, Tooltip, Avatar, Progress, Alert, Table, Chart, Navbar, Footer, Sidebar (with folders, an icon rail and a 24h meter), Separator, Divider, Kbd, Skeleton (text, image and post-card shapes), Music Player, Video Player
+- **31 components**: Button, Badge, Card, Post Card, Input, Textarea, Label, Checkbox, Switch, Radio Group, Select, Slider, Tabs, Dialog, Dropdown Menu, Tooltip, Avatar, Progress, Alert, Table, Chart, Navbar, Footer, Sidebar (with folders, an icon rail and a 24h meter), Separator, Divider, Kbd, Skeleton (text, image and post-card shapes), Image Carousel (spiral, cinema arc and glass exit), Music Player, Video Player
 - **Charts in the Dens-UI palette**: candlesticks for trading, area and line on [TradingView Lightweight Charts™](https://github.com/tradingview/lightweight-charts), themed from the tokens and following light/dark live; bar, donut, bar list and a segmented share bar in plain SVG
-- **Media**: a music player (Now Playing card, mini row, app bottom bar, playlist with search) that any engine can drive, and a video player with captions, speed, picture in picture and full screen
+- **Media**: an image carousel with three motions (photos on a turning spiral, screens on a curved cinema wall, cards that smear into a glass flare as they leave), a music player (Now Playing card, mini row, app bottom bar, playlist with search) that any engine can drive, and a video player with captions, speed, picture in picture and full screen
 - **5 blocks**: hero (photo and split), footer (sheet and simple), an ops dashboard, a split login screen, two mobile app screens
 - **A shadcn-compatible registry**, so `npx shadcn add <url>` installs any of it
 - **Light and dark mode** from one stylesheet, with the same token names shadcn/ui uses

@@ -549,6 +549,50 @@ const tracks: Track[] = [
       "Click the picture to play or pause; double-click for full screen.",
     ],
   },
+  {
+    slug: "image-carousel",
+    name: "Image Carousel",
+    description: "An image carousel with three art-directed motions: photos on a turning spiral, screens on a curved cinema wall, and cards that smear into a glass flare as they leave.",
+    demos: [
+      { file: "image-carousel", title: "Spiral" },
+      { file: "image-carousel-cinema", title: "Cinema arc" },
+      { file: "image-carousel-glass", title: "Glass exit, with autoplay" },
+    ],
+    usage: `import { ImageCarousel, type CarouselImage } from "@/components/ui/image-carousel"
+
+const images: CarouselImage[] = [
+  { src: "/photos/dusk.jpg", alt: "Orange clouds under a violet sky", caption: "Dusk ridge" },
+  { src: "/photos/signal.jpg", alt: "Traffic signal against a blue sky" },
+]
+
+<ImageCarousel images={images} variant="spiral" label="Sky studies" />
+<ImageCarousel images={images} variant="cinema-arc" />
+<ImageCarousel images={images} variant="glass-exit" autoplay={3200} />
+
+// controlled
+const [index, setIndex] = React.useState(0)
+<ImageCarousel images={images} index={index} onIndexChange={setIndex} />`,
+    api: [
+      { prop: "images", type: "{ src, alt, caption? }[]", note: "alt is required: it names the slide for screen readers. caption shows under the stage." },
+      { prop: "variant", type: '"spiral" | "cinema-arc" | "glass-exit"', default: '"spiral"' },
+      { prop: "index / defaultIndex", type: "number", default: "0", note: "Pass index with onIndexChange to control it." },
+      { prop: "onIndexChange", type: "(index: number) => void" },
+      { prop: "autoplay", type: "boolean | number", default: "false", note: "true advances every 4.5 s; a number sets the interval in ms. Adds a pause button." },
+      { prop: "loop", type: "boolean", default: "true", note: "Wraps from the last image to the first (from three images up)." },
+      { prop: "wheel", type: '"horizontal" | "both" | "off"', default: '"horizontal"', note: "horizontal follows sideways wheel and trackpad swipes only, so vertical scrolling still moves the page." },
+      { prop: "controls", type: "boolean", default: "true", note: "Caption, counter and previous / next buttons under the stage." },
+      { prop: "label", type: "string", default: '"Image carousel"', note: "Accessible name of the carousel region." },
+      { prop: "stageClassName", type: "string", note: "Classes for the stage, e.g. aspect-[21/9] to change its shape." },
+    ],
+    notes: [
+      "Drag or swipe the stage, use ← and → (Home and End jump to the ends) while it has focus, or click an image beside the current one to bring it forward.",
+      "One spring drives a fractional position and every variant maps a slide's distance from it to transform, opacity and filter, so a drag, a throw or a new click mid-flight picks up from where the motion is. No animation library.",
+      "Autoplay pauses while the pointer is over the carousel, while focus is inside it, offscreen and in a hidden tab. It does not announce each slide; manual moves are announced as \"Image 3 of 9: caption\".",
+      "Under prefers-reduced-motion the images crossfade in place over 320 ms instead of moving.",
+      "The cinema arc is a dark room in both themes, like the ink music player. Spiral and glass exit sit on the theme's surface and muted tones; their colour split uses --brand and --chart-5.",
+      "The demo images are crops of the dens.fm sky plates and two posters from the palette sheet; use your own in production.",
+    ],
+  },
 ]
 
 export const componentGroups: { label: string; slugs: string[] }[] = [
@@ -556,7 +600,7 @@ export const componentGroups: { label: string; slugs: string[] }[] = [
   { label: "Forms", slugs: ["input", "textarea", "label", "checkbox", "radio-group", "switch", "select", "slider"] },
   { label: "Display", slugs: ["card", "post-card", "badge", "avatar", "alert", "kbd", "skeleton", "separator", "divider"] },
   { label: "Data", slugs: ["chart", "table", "progress"] },
-  { label: "Media", slugs: ["music-player", "video-player"] },
+  { label: "Media", slugs: ["image-carousel", "music-player", "video-player"] },
   { label: "Navigation", slugs: ["navbar", "sidebar", "tabs", "footer"] },
 ]
 
