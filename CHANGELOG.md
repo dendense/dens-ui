@@ -8,6 +8,13 @@
 - The `chart` registry item now lists `lightweight-charts` as a dependency. `BarChart`, `DonutChart`, `BarList` and `SegmentedBar` are unchanged and still need no library.
 
 ### Added
+- **Image Carousel** (`image-carousel.tsx`): an image carousel with three motions, picked with `variant`.
+  - `spiral`: photos ride a helix round a vertical axis and join into one ribbon; at the sides of the turn they blur and pick up a Mars Green and magenta colour split.
+  - `cinema-arc`: wide screens on a curved wall in a dark room, with ceiling lights, a floor reflection, motion blur that follows the speed, and a thumbnail strip.
+  - `glass-exit`: cards step along a diagonal and smear into a glass flare with a colour split as they leave the frame and come back in.
+  - Drag or swipe with a throw, ← → Home End, sideways wheel and trackpad swipes, and click an image to bring it forward. Controlled or uncontrolled index, looping, and autoplay that pauses on hover, on focus, offscreen and in hidden tabs, with a pause button.
+  - A labelled carousel region with slide groups, polite announcements of manual moves, named buttons and a visible focus ring. Under `prefers-reduced-motion` the images crossfade in place.
+  - One spring and transform, opacity and filter only; no animation library. Demo images are crops of the dens.fm sky plates and two palette posters, in `public/media/carousel`.
 - `LineChart`: `AreaChart` without the fill.
 - **AGENTS.md**: a workflow for AI agents that are handed this repo. They check for the impeccable and unslop skills, ask the user about the design direction, palette and references, then build, run unslop and check light, dark, desktop and phone. `CLAUDE.md` imports it, the README links it, and the docs site serves `llms.txt`.
 

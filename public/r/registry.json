@@ -138,6 +138,18 @@
       ]
     },
     {
+      "name": "image-carousel",
+      "type": "registry:ui",
+      "title": "Image Carousel",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://dendense.github.io/dens-ui/r/utils.json",
+        "https://dendense.github.io/dens-ui/r/button.json"
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
