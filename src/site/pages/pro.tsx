@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ArrowUpRightIcon, LockIcon, MonitorIcon, SmartphoneIcon } from "lucide-react"
+import { ArrowRightIcon, ArrowUpRightIcon, LockIcon, MonitorIcon, SmartphoneIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -22,7 +22,20 @@ type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "s
 const TRADING_CAPTION = "Live, compiled preview with synthetic prices and trades. Not financial advice. The source is not part of this site."
 const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
 
-function LivePreview({ view, title, height = 780, caption = TRADING_CAPTION }: { view: View; title: string; height?: number; caption?: string }) {
+function LivePreview({
+  view,
+  title,
+  height = 780,
+  caption = TRADING_CAPTION,
+  actions,
+}: {
+  view: View
+  title: string
+  height?: number
+  caption?: string
+  /** Extra links shown before "Open full screen". */
+  actions?: React.ReactNode
+}) {
   const theme = useTheme()
   const frame = React.useRef<HTMLIFrameElement>(null)
   const [device, setDevice] = React.useState<"desktop" | "phone">("desktop")
@@ -58,7 +71,8 @@ function LivePreview({ view, title, height = 780, caption = TRADING_CAPTION }: {
             </button>
           ))}
         </div>
-        <Button variant="ghost" size="sm" className="ml-auto" asChild>
+        <div className="ml-auto flex items-center gap-1">{actions}</div>
+        <Button variant="ghost" size="sm" asChild>
           <a href={full} target="_blank" rel="noreferrer">
             Open full screen <ArrowUpRightIcon />
           </a>
@@ -114,6 +128,63 @@ function SourceNote() {
   )
 }
 
+/* ---------- showcase ---------- */
+
+const SHOWCASE: { view: View; label: string; to: string; blurb: string; height: number }[] = [
+  { view: "store", label: "Storefront", to: "/pro/storefront", height: 820, blurb: "An online store: catalogue, product page, cart and checkout." },
+  { view: "mail", label: "Mail", to: "/pro/mail", height: 760, blurb: "An email client with folders, threads, bulk actions and a composer." },
+  { view: "files", label: "Files", to: "/pro/files", height: 760, blurb: "File storage with uploads, folders, a right-click menu and trash." },
+  { view: "music", label: "Music", to: "/pro/music", height: 800, blurb: "A music app with albums, playlists, a library and a play queue." },
+  { view: "streaming", label: "Streaming", to: "/pro/streaming", height: 820, blurb: "A video app with seasons, resume and a next-episode countdown." },
+  { view: "trading", label: "Trading", to: "/pro/trading-dashboard", height: 780, blurb: "A paper-trading screen with a chart, order panel and statistics." },
+  { view: "data-table", label: "Data table", to: "/pro/data-table", height: 720, blurb: "A data table with filters, selection, bulk actions and CSV export." },
+]
+
+/** Every Pro item behind one switcher, each running live from the compiled preview. */
+export function ProShowcase() {
+  const [view, setView] = React.useState<View>("store")
+  const it = SHOWCASE.find((x) => x.view === view)!
+  return (
+    <div className="grid gap-4">
+      <div
+        role="tablist"
+        aria-label="Pro item to preview"
+        className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
+      >
+        {SHOWCASE.map((x) => (
+          <button
+            key={x.view}
+            type="button"
+            role="tab"
+            aria-selected={view === x.view}
+            aria-controls="pro-showcase-panel"
+            onClick={() => setView(x.view)}
+            className="h-9 shrink-0 rounded-full px-4 text-sm font-semibold text-muted-foreground outline-none ring-1 ring-inset ring-border transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-selected:bg-foreground aria-selected:text-background aria-selected:ring-foreground"
+          >
+            {x.label}
+          </button>
+        ))}
+      </div>
+      <div id="pro-showcase-panel" role="tabpanel" aria-label={it.label}>
+        <p className="mb-3 text-pretty text-[15px] text-muted-foreground">{it.blurb}</p>
+        <LivePreview
+          view={it.view}
+          title={`Dens-UI Pro ${it.label.toLowerCase()}, live preview`}
+          height={it.height}
+          caption={it.view === "trading" ? TRADING_CAPTION : SAMPLE_CAPTION}
+          actions={
+            <Button variant="ghost" size="sm" asChild>
+              <Link to={it.to}>
+                {it.label} details <ArrowRightIcon />
+              </Link>
+            </Button>
+          }
+        />
+      </div>
+    </div>
+  )
+}
+
 /* ---------- overview ---------- */
 
 function Plan({
@@ -165,94 +236,70 @@ const REGISTRY_SNIPPET = `{
   }
 }`
 
+const detailLink = (to: string) => (
+  <>
+    {" "}
+    <Link to={to} className="font-semibold text-foreground underline-offset-4 hover:underline">
+      Details
+    </Link>
+  </>
+)
+
+function scrollToId(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+}
+
 export function ProPage() {
   return (
     <article>
       <PageHeader
         title="Dens-UI Pro"
-        lead="Whole screens built on the free kit, ready to wire to your own data: a paper-trading dashboard, a data table and five app templates, each with loading, empty and error states, light and dark themes, and phone layouts done. Try them here; the source comes with a licence."
+        lead="Complete apps built from the free Dens-UI kit: an online store, a mail client, file storage, a music app, a video streaming app, a trading dashboard and a data table. Each one runs on sample data that you replace with your own API in one place, and already has the parts that take longest to get right: loading, empty and error states, dark mode, phone layouts and keyboard support. You get the source and a licence to ship it in your products."
+        className="mb-6"
       />
-      <LivePreview view="trading" title="Dens-UI Pro trading dashboard, live preview" />
+      <div className="mb-10 flex flex-wrap gap-3">
+        <Button onClick={() => scrollToId("pricing")}>See pricing</Button>
+        <Button variant="outline" onClick={() => scrollToId("included")}>
+          What every item includes
+        </Button>
+      </div>
 
-      <H2 id="included">Trading and data</H2>
+      <ProShowcase />
+
+      <H2 id="included">What every item includes</H2>
       <Spec
         rows={[
-          [
-            "Trading dashboard",
-            <>
-              Watchlist, chart, order panel, open positions, journal and statistics on one screen, with a tab bar on phones.{" "}
-              <Link to="/pro/trading-dashboard" className="font-semibold text-foreground underline-offset-4 hover:underline">
-                Details
-              </Link>
-            </>,
-          ],
-          ["Trading chart", "Candles in your theme colours, 12 drawing tools (trend line, Fibonacci, box, long and short position and more), draggable SL and TP lines, session shading and a candle countdown."],
-          ["Order panel", "Market, limit and stop orders with stop loss and take profit, lot size from % risk, and a positions table with one-click stop, target, break-even and close."],
-          ["Statistics", "Net profit, win rate, profit factor, average R, max drawdown, an equity curve you can step through with the keyboard, and results per session."],
-          ["Session clock", "Tokyo, London and New York open or closed, the time to the next change, and the time left in the current candle."],
-          [
-            "Data table",
-            <>
-              Sorting, faceted filters, search, row selection with bulk actions, column visibility, pagination and CSV export.{" "}
-              <Link to="/pro/data-table" className="font-semibold text-foreground underline-offset-4 hover:underline">
-                Details
-              </Link>
-            </>,
-          ],
+          ["Your data, one place", "Each item takes one data-source object. The sample one shows the shape; replace it with calls to your API and the screens stay as they are."],
+          ["Every state", "Loading skeletons in the shape of the content, empty states that say what to do next, errors with a retry, and undo on actions that can be reversed."],
+          ["Light, dark and phones", "Colours come from the Dens-UI theme tokens, so both themes work without extra code. Every screen has its own phone layout, not a squeezed desktop one."],
+          ["Keyboard", "A sensible focus order, visible focus, arrow keys in lists and grids, and shortcuts where the app type calls for them, such as j and k in Mail."],
+          ["Built on the free kit", "Pro installs the free components it needs from the public registry, so fixes to Dens-UI reach your copy too. Music and Streaming run on the free Music Player and Video Player."],
+          ["Plain source", "React, TypeScript and Tailwind files in your repo. No runtime package to depend on; change anything."],
         ]}
       />
 
       <H2 id="templates">App templates</H2>
       <p className="mb-5 max-w-[68ch] text-pretty text-muted-foreground">
-        Complete apps to start a product from. Each one reads from a single data-source object, so you swap the sample data for your API in one place. The names, shops, songs and shows in the previews are fictional.
+        Complete apps to start a product from. The names, shops, songs and shows in the previews are fictional, and the sample audio and video were made for Dens-UI.
       </p>
       <Spec
         rows={[
-          [
-            "Storefront",
-            <>
-              An online store: catalogue with filters and search, product page with gallery and options, cart, checkout and order confirmation.{" "}
-              <Link to="/pro/storefront" className="font-semibold text-foreground underline-offset-4 hover:underline">
-                Details
-              </Link>
-            </>,
-          ],
-          [
-            "Mail",
-            <>
-              An email client: folders, search, bulk archive and delete with undo, threads, reply and forward, and a composer that saves drafts.{" "}
-              <Link to="/pro/mail" className="font-semibold text-foreground underline-offset-4 hover:underline">
-                Details
-              </Link>
-            </>,
-          ],
-          [
-            "Files",
-            <>
-              File storage: grid and list views, breadcrumbs, right-click menu, move, rename, trash and restore, and uploads with progress.{" "}
-              <Link to="/pro/files" className="font-semibold text-foreground underline-offset-4 hover:underline">
-                Details
-              </Link>
-            </>,
-          ],
-          [
-            "Music",
-            <>
-              A music app on the free Music Player: shelves, search, albums, playlists, artists, a library and a play queue.{" "}
-              <Link to="/pro/music" className="font-semibold text-foreground underline-offset-4 hover:underline">
-                Details
-              </Link>
-            </>,
-          ],
-          [
-            "Streaming",
-            <>
-              A video app on the free Video Player: featured title, rows, seasons and episodes, resume, Skip intro and a next-episode countdown.{" "}
-              <Link to="/pro/streaming" className="font-semibold text-foreground underline-offset-4 hover:underline">
-                Details
-              </Link>
-            </>,
-          ],
+          ["Storefront", <>Catalogue with filters and search, product page with gallery and options, cart, checkout and order confirmation.{detailLink("/pro/storefront")}</>],
+          ["Mail", <>Folders, search, bulk archive and delete with undo, threads, reply and forward, and a composer that saves drafts.{detailLink("/pro/mail")}</>],
+          ["Files", <>Grid and list views, breadcrumbs, right-click menu, move, rename, trash and restore, and uploads with progress.{detailLink("/pro/files")}</>],
+          ["Music", <>Shelves, search, albums, playlists, artists, a library and a play queue, on the free Music Player.{detailLink("/pro/music")}</>],
+          ["Streaming", <>Featured title, rows, seasons and episodes, resume, Skip intro and a next-episode countdown, on the free Video Player.{detailLink("/pro/streaming")}</>],
+        ]}
+      />
+
+      <H2 id="trading-and-data">Trading and data</H2>
+      <Spec
+        rows={[
+          ["Trading dashboard", <>Watchlist, chart, order panel, open positions, journal and statistics on one screen, with a tab bar on phones.{detailLink("/pro/trading-dashboard")}</>],
+          ["Trading chart", "Candles in your theme colours, 12 drawing tools, draggable SL and TP lines, session shading and a candle countdown."],
+          ["Order panel", "Market, limit and stop orders with stop loss and take profit, lot size from % risk, and one-click position actions."],
+          ["Statistics and sessions", "Net profit, win rate, profit factor, drawdown, an equity curve, results per session, and a Tokyo, London and New York session clock."],
+          ["Data table", <>Sorting, faceted filters, search, row selection with bulk actions, column visibility, pagination and CSV export.{detailLink("/pro/data-table")}</>],
         ]}
       />
       <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
@@ -265,13 +312,13 @@ export function ProPage() {
           name="Personal"
           price="$49"
           note="Launch price for the first buyers, then $79."
-          points={["1 developer", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
+          points={["1 developer", "Every template and component on this page", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
         />
         <Plan
           name="Team"
           price="$199"
           note="For one team, one invoice."
-          points={["Up to 10 developers", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
+          points={["Up to 10 developers", "Every template and component on this page", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
         />
       </div>
       <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
@@ -286,7 +333,7 @@ export function ProPage() {
       </ol>
       <div className="mt-5 grid max-w-[760px] gap-3">
         <CodeBlock code={REGISTRY_SNIPPET} lang="tsx" title="components.json" />
-        <CodeBlock code="npx shadcn@latest add @dens-pro/trading-dashboard" lang="bash" />
+        <CodeBlock code="npx shadcn@latest add @dens-pro/storefront" lang="bash" />
       </div>
 
       <H2 id="licence">Licence in short</H2>
@@ -294,7 +341,7 @@ export function ProPage() {
         rows={[
           ["You can", "Use Pro in any number of your own and client projects, including paid SaaS, and keep using what you received forever."],
           ["You cannot", "Share or resell the source, publish it as a UI kit, theme or template, or share your licence key."],
-          ["Open source parts", "The chart runs on TradingView Lightweight Charts (Apache-2.0, logo kept on the chart) and the table on TanStack Table (MIT)."],
+          ["Open source parts", "The trading chart runs on TradingView Lightweight Charts (Apache-2.0, logo kept on the chart) and the table on TanStack Table (MIT). Music and Streaming use the free Dens-UI players (MIT)."],
         ]}
       />
       <p className="mt-4 text-[13px] text-muted-foreground">
