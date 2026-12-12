@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.5 · 2026-12-13
 
 ### Changed
 - **Chart**: `CandlestickChart` and `AreaChart` now draw through [TradingView Lightweight Charts™](https://github.com/tradingview/lightweight-charts) (Apache-2.0), themed from the Dens-UI tokens. Colours and font are re-read on every light/dark switch, the canvas resizes with its container and is freed on unmount. The candlestick chart pans and zooms by drag and pinch; the mouse wheel and vertical swipes keep scrolling the page. Readout, legend, keyboard navigation and the hidden data table work as before.
@@ -17,6 +17,10 @@
   - One spring and transform, opacity and filter only; no animation library. Demo images are crops of the dens.fm sky plates and two palette posters, in `public/media/carousel`.
 - `LineChart`: `AreaChart` without the fill.
 - **AGENTS.md**: a workflow for AI agents that are handed this repo. They check for the impeccable and unslop skills, ask the user about the design direction, palette and references, then build, run unslop and check light, dark, desktop and phone. `CLAUDE.md` imports it, the README links it, and the docs site serves `llms.txt`.
+
+### Docs site
+- **Dens-UI Pro** pages: an overview with a live preview of every Pro item (Storefront, Mail, Files, Music, Streaming, Trading, Data table), a page per item with usage, pricing and licence notes, and a Pro section on the home page. The previews are iframes of a compiled build served from `denslab/dens-ui-pro-demo`; no Pro source is in this repo, and every component here stays MIT.
+- The Dens-UI Pro name is written as a wordmark with "Pro" in Hermès Orange (`ProName`).
 
 ## 0.2.0 · 2026-11-21
 

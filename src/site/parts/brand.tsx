@@ -23,3 +23,16 @@ export function GitHubIcon({ className }: { className?: string }) {
     </svg>
   )
 }
+
+/**
+ * The Dens-UI Pro name as a wordmark: "Pro" in Hermès orange. Use it where the
+ * product is named as a brand (headings, the home page link), not inside buttons
+ * or running prose.
+ */
+export function ProName() {
+  return (
+    <>
+      Dens-UI <span className="text-highlight">Pro</span>
+    </>
+  )
+}

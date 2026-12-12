@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Link, REPO_URL, useTheme } from "../lib"
+import { ProName } from "../parts/brand"
 import { CodeBlock } from "../parts/code"
 import { H2, PageHeader } from "../parts/shell"
 
@@ -253,7 +254,7 @@ export function ProPage() {
   return (
     <article>
       <PageHeader
-        title="Dens-UI Pro"
+        title={<ProName />}
         lead="Complete apps built from the free Dens-UI kit: an online store, a mail client, file storage, a music app, a video streaming app, a trading dashboard and a data table. Each one runs on sample data that you replace with your own API in one place, and already has the parts that take longest to get right: loading, empty and error states, dark mode, phone layouts and keyboard support. You get the source and a licence to ship it in your products."
         className="mb-6"
       />
@@ -303,7 +304,7 @@ export function ProPage() {
         ]}
       />
       <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
-        Everything in Dens-UI v0.2.0 stays free under MIT. Pro only adds new work, so nothing you use today moves behind a paywall.
+        Everything in Dens-UI v0.2.5 stays free under MIT. Pro only adds new work, so nothing you use today moves behind a paywall.
       </p>
 
       <H2 id="pricing">Pricing</H2>

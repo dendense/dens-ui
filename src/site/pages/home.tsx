@@ -15,6 +15,7 @@ import { DashboardBlock } from "../blocks/dashboard"
 import { LoginBlock } from "../blocks/login"
 import { HeroPhoto, HeroSplit } from "../blocks/hero"
 import { ProShowcase } from "./pro"
+import { ProName } from "../parts/brand"
 
 function InstallLine() {
   const cmd = `npx shadcn@latest add ${REGISTRY_URL}/button.json`
@@ -96,7 +97,7 @@ export function HomePage() {
               to="/pro"
               className="group w-fit text-pretty rounded-sm text-[14px] text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="font-semibold text-foreground">Dens-UI Pro</span>: five app templates, a trading dashboard and a data table
+              <span className="font-semibold text-foreground"><ProName /></span>: five app templates, a trading dashboard and a data table
               <ArrowRightIcon aria-hidden className="ml-1 inline size-3.5 align-[-2px] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
@@ -182,7 +183,7 @@ export function HomePage() {
           <div className="mb-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <div className="max-w-[64ch]">
               <h2 id="home-pro" className="text-[34px] font-bold leading-tight tracking-[-0.035em]">
-                Dens-UI Pro: whole apps on the same kit
+                <ProName />: whole apps on the same kit
               </h2>
               <p className="mt-3 text-pretty text-[16px] leading-relaxed text-muted-foreground">
                 The free kit gives you the parts. Pro gives you finished apps made from them: an online store, a mail client,
