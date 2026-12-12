@@ -252,4 +252,4 @@ Palette from the "Mars Green" colour study in the project references. Demo names
 
 The candlestick, area and line charts are powered by [TradingView Lightweight Charts™](https://github.com/tradingview/lightweight-charts), © TradingView, Inc., Apache-2.0. The `chart` registry item installs it as a dependency; keep the TradingView logo on the charts, or link to [tradingview.com](https://www.tradingview.com/) on the page, as its licence asks.
 
-MIT © Denslab
+MIT © Denslab. Everything in this repo is MIT. [Dens-UI Pro](https://dendense.github.io/dens-ui/#/pro) (trading dashboard, data table) is a separate paid product with its own licence; its source is not in this repo, and the docs only embed a compiled preview.

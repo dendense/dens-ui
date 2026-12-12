@@ -6,6 +6,7 @@ import { HomePage } from "./pages/home"
 import { ComponentPage, InstallationPage, IntroductionPage, NotFound, ThemingPage } from "./pages/docs"
 import { DesktopPage } from "./pages/desktop"
 import { BlockPage, isBlock } from "./pages/blocks"
+import { ProItemPage, ProPage, isProItem } from "./pages/pro"
 
 function Route({ path }: { path: string }) {
   if (path === "/") return <HomePage />
@@ -17,6 +18,10 @@ function Route({ path }: { path: string }) {
   else if (path.startsWith("/docs/components/")) {
     const slug = path.slice("/docs/components/".length)
     page = <ComponentPage key={slug} slug={slug} />
+  } else if (path === "/pro") page = <ProPage />
+  else if (path.startsWith("/pro/")) {
+    const name = path.slice("/pro/".length)
+    page = isProItem(name) ? <ProItemPage key={name} name={name} /> : <NotFound />
   } else if (path.startsWith("/blocks/")) {
     const name = path.slice("/blocks/".length)
     page = isBlock(name) ? <BlockPage key={name} name={name} /> : <NotFound />

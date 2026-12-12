@@ -23,6 +23,7 @@ const topLinks = [
   { to: "/docs/components/button", label: "Components", match: "/docs/components" },
   { to: "/blocks/dashboard", label: "Blocks", match: "/blocks" },
   { to: "/docs/theming", label: "Theming", match: "/docs/theming" },
+  { to: "/pro", label: "Pro", match: "/pro" },
 ]
 
 export function TopBar() {
@@ -85,6 +86,14 @@ const docsNav = [
       { to: "/blocks/footer", label: "Footer" },
       { to: "/blocks/login", label: "Login" },
       { to: "/blocks/mobile", label: "Mobile" },
+    ],
+  },
+  {
+    label: "Pro",
+    items: [
+      { to: "/pro", label: "Overview and pricing" },
+      { to: "/pro/trading-dashboard", label: "Trading dashboard" },
+      { to: "/pro/data-table", label: "Data table" },
     ],
   },
 ]
