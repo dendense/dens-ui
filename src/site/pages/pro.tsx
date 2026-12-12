@@ -304,7 +304,7 @@ export function ProPage() {
         ]}
       />
       <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
-        Everything in Dens-UI v0.2.0 stays free under MIT. Pro only adds new work, so nothing you use today moves behind a paywall.
+        Everything in Dens-UI v0.2.5 stays free under MIT. Pro only adds new work, so nothing you use today moves behind a paywall.
       </p>
 
       <H2 id="pricing">Pricing</H2>

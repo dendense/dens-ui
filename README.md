@@ -8,7 +8,7 @@
 <h3 align="center">Don't start from unstyled primitives. Copy a finished look, and own every line.</h3>
 
 <p align="center">
-  <a href="https://dendense.github.io/dens-ui"><img alt="version v0.2.0" src="https://img.shields.io/badge/version-v0.2.0-008C8D"></a>
+  <a href="https://dendense.github.io/dens-ui"><img alt="version v0.2.5" src="https://img.shields.io/badge/version-v0.2.5-008C8D"></a>
   <a href="https://github.com/dendense/dens-ui/actions/workflows/deploy.yml"><img alt="docs deploy" src="https://img.shields.io/github/actions/workflow/status/dendense/dens-ui/deploy.yml?branch=main&label=docs&logo=github"></a>
   <img alt="31 components" src="https://img.shields.io/badge/components-31-008C8D">
   <img alt="React 19 · Tailwind CSS v4 · Radix" src="https://img.shields.io/badge/React%2019%20%C2%B7%20Tailwind%20v4%20%C2%B7%20Radix-0b3289">
