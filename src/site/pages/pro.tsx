@@ -17,9 +17,12 @@ const DEMO_ORIGIN = new URL(DEMO_URL).origin
 /** Set when the Polar checkout is live. Until then the pricing shows that sales have not opened. */
 const CHECKOUT_URL: string | null = null
 
-type View = "trading" | "data-table"
+type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming"
 
-function LivePreview({ view, title, height = 780 }: { view: View; title: string; height?: number }) {
+const TRADING_CAPTION = "Live, compiled preview with synthetic prices and trades. Not financial advice. The source is not part of this site."
+const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
+
+function LivePreview({ view, title, height = 780, caption = TRADING_CAPTION }: { view: View; title: string; height?: number; caption?: string }) {
   const theme = useTheme()
   const frame = React.useRef<HTMLIFrameElement>(null)
   const [device, setDevice] = React.useState<"desktop" | "phone">("desktop")
@@ -79,7 +82,7 @@ function LivePreview({ view, title, height = 780 }: { view: View; title: string;
         />
       </div>
       <figcaption className="text-[13px] text-muted-foreground">
-        Live, compiled preview with synthetic prices and trades. Not financial advice. The source is not part of this site.
+        {caption}
       </figcaption>
     </figure>
   )
@@ -167,11 +170,11 @@ export function ProPage() {
     <article>
       <PageHeader
         title="Dens-UI Pro"
-        lead="Whole screens built on the free kit, ready to wire to your own data. The first release is a paper-trading dashboard and a data table, with loading, empty and error states, light and dark themes, and phone layouts done. Try them here; the source comes with a licence."
+        lead="Whole screens built on the free kit, ready to wire to your own data: a paper-trading dashboard, a data table and five app templates, each with loading, empty and error states, light and dark themes, and phone layouts done. Try them here; the source comes with a licence."
       />
       <LivePreview view="trading" title="Dens-UI Pro trading dashboard, live preview" />
 
-      <H2 id="included">What is in the first release</H2>
+      <H2 id="included">Trading and data</H2>
       <Spec
         rows={[
           [
@@ -192,6 +195,60 @@ export function ProPage() {
             <>
               Sorting, faceted filters, search, row selection with bulk actions, column visibility, pagination and CSV export.{" "}
               <Link to="/pro/data-table" className="font-semibold text-foreground underline-offset-4 hover:underline">
+                Details
+              </Link>
+            </>,
+          ],
+        ]}
+      />
+
+      <H2 id="templates">App templates</H2>
+      <p className="mb-5 max-w-[68ch] text-pretty text-muted-foreground">
+        Complete apps to start a product from. Each one reads from a single data-source object, so you swap the sample data for your API in one place. The names, shops, songs and shows in the previews are fictional.
+      </p>
+      <Spec
+        rows={[
+          [
+            "Storefront",
+            <>
+              An online store: catalogue with filters and search, product page with gallery and options, cart, checkout and order confirmation.{" "}
+              <Link to="/pro/storefront" className="font-semibold text-foreground underline-offset-4 hover:underline">
+                Details
+              </Link>
+            </>,
+          ],
+          [
+            "Mail",
+            <>
+              An email client: folders, search, bulk archive and delete with undo, threads, reply and forward, and a composer that saves drafts.{" "}
+              <Link to="/pro/mail" className="font-semibold text-foreground underline-offset-4 hover:underline">
+                Details
+              </Link>
+            </>,
+          ],
+          [
+            "Files",
+            <>
+              File storage: grid and list views, breadcrumbs, right-click menu, move, rename, trash and restore, and uploads with progress.{" "}
+              <Link to="/pro/files" className="font-semibold text-foreground underline-offset-4 hover:underline">
+                Details
+              </Link>
+            </>,
+          ],
+          [
+            "Music",
+            <>
+              A music app on the free Music Player: shelves, search, albums, playlists, artists, a library and a play queue.{" "}
+              <Link to="/pro/music" className="font-semibold text-foreground underline-offset-4 hover:underline">
+                Details
+              </Link>
+            </>,
+          ],
+          [
+            "Streaming",
+            <>
+              A video app on the free Video Player: featured title, rows, seasons and episodes, resume, Skip intro and a next-episode countdown.{" "}
+              <Link to="/pro/streaming" className="font-semibold text-foreground underline-offset-4 hover:underline">
                 Details
               </Link>
             </>,
@@ -325,6 +382,203 @@ export function Orders({ data, loading, error, refetch }: Props) {
       ["Install", "npx shadcn@latest add @dens-pro/data-table"],
     ] as [string, string][],
   },
+  storefront: {
+    title: "Storefront",
+    lead: "An online store you connect to your catalogue and your payment backend. Filters, product pages, cart and checkout are done; you write two functions.",
+    view: "store" as View,
+    height: 820,
+    usage: `import { Storefront } from "@/components/dens-pro/storefront/storefront"
+import type { StoreDataSource } from "@/components/dens-pro/storefront/sample-data"
+
+const store: StoreDataSource = {
+  async listProducts(signal) {
+    const res = await fetch("/api/products", { signal })
+    if (!res.ok) throw new Error(\`Products did not load (\${res.status})\`)
+    return res.json() // [{ id, name, category, images, price, compareAt?, colors, option?, stock, description, details }]
+  },
+  async placeOrder(order, signal) {
+    // Your backend creates the payment with your provider and returns the order id.
+    const res = await fetch("/api/orders", { method: "POST", body: JSON.stringify(order), signal })
+    if (!res.ok) throw new Error("The order did not go through. Please try again.")
+    return res.json() // { id }
+  },
+}
+
+export default function Shop() {
+  return <Storefront dataSource={store} storeName="Your shop" tagline="Small-batch goods, shipped weekly." />
+}`,
+    spec: [
+      ["Catalogue", "Category pills, search, colour filter, price slider, in-stock switch and sort. Filters sit in a side column on wide screens and in a sheet on phones."],
+      ["Product", "Gallery, colour and option pickers, quantity, stock notes, sale prices, details and related products."],
+      ["Cart and checkout", "Cart sheet with a free-shipping meter and undo on remove; checkout with contact, address and delivery, validation that focuses the first problem, and an order confirmation."],
+      ["Payment", "No card fields: placeOrder() hands the order to your backend, which talks to your payment provider."],
+      ["States", "Loading cards, empty results with a reset, error with retry, failed order kept on screen with a clear message."],
+      ["Install", "npx shadcn@latest add @dens-pro/storefront"],
+    ] as [string, string][],
+  },
+  mail: {
+    title: "Mail",
+    lead: "An email client for your mail API or your product's inbox. Three panes on wide screens, list then thread on phones, and shortcuts for people who live in their inbox.",
+    view: "mail" as View,
+    height: 760,
+    usage: `import { Mail } from "@/components/dens-pro/mail/mail"
+import type { MailDataSource } from "@/components/dens-pro/mail/sample-data"
+
+const mail: MailDataSource = {
+  me: { name: "Nadia Putri", email: "nadia@example.com" },
+  async listThreads(folder, query, signal) {
+    const res = await fetch(\`/api/threads?folder=\${folder}&q=\${encodeURIComponent(query)}\`, { signal })
+    if (!res.ok) throw new Error(\`Mail did not load (\${res.status})\`)
+    return res.json() // [{ id, subject, folder, labels, unread, starred, messages }]
+  },
+  async update(ids, patch) {
+    // patch: { unread?, starred?, folder? }
+    await fetch("/api/threads", { method: "PATCH", body: JSON.stringify({ ids, patch }) })
+  },
+  async send(draft) {
+    const res = await fetch("/api/send", { method: "POST", body: JSON.stringify(draft) })
+    if (!res.ok) throw new Error("The message was not sent.")
+  },
+}
+
+export default function Inbox() {
+  return <Mail dataSource={mail} appName="Mail" />
+}`,
+    spec: [
+      ["List", "Folders with an unread count, search, star, labels, multi-select with Shift-click ranges, and bulk archive, trash, restore and mark read."],
+      ["Thread", "Earlier messages collapsed, attachments with sizes, reply, reply all and forward."],
+      ["Compose", "Recipient chips with contact suggestions and email checks, Cc, attachments, Ctrl+Enter to send, a draft that survives a reload, and undo on discard."],
+      ["Keyboard", "j and k to move, Enter to open, e archive, # trash, s star, u unread, c compose, / search, Esc back."],
+      ["States", "Loading rows, Inbox zero, no search results, error with retry, and undo toasts on archive and delete."],
+      ["Install", "npx shadcn@latest add @dens-pro/mail"],
+    ] as [string, string][],
+  },
+  files: {
+    title: "Files",
+    lead: "A file manager for your storage backend: browse, organise and upload, with the selection and keyboard behaviour people expect from a desktop file manager.",
+    view: "files" as View,
+    height: 760,
+    usage: `import { Files } from "@/components/dens-pro/files/files"
+import type { FilesDataSource } from "@/components/dens-pro/files/sample-data"
+
+const api = (path: string, init?: RequestInit) =>
+  fetch(\`/api/files\${path}\`, init).then((r) => {
+    if (!r.ok) throw new Error(\`Storage request failed (\${r.status})\`)
+    return r.json()
+  })
+
+const storage: FilesDataSource = {
+  quota: () => api("/quota"), // { used, total } in bytes
+  list: (view, signal) => api(\`?view=\${JSON.stringify(view)}\`, { signal }),
+  folders: (signal) => api("/folders", { signal }),
+  createFolder: (name, parentId) => api("/folders", { method: "POST", body: JSON.stringify({ name, parentId }) }),
+  update: (ids, patch) => api("", { method: "PATCH", body: JSON.stringify({ ids, patch }) }),
+  remove: (ids) => api("", { method: "DELETE", body: JSON.stringify({ ids }) }),
+  upload: (file, parentId, onProgress, signal) =>
+    new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest()
+      xhr.open("POST", \`/api/files/upload?parent=\${parentId ?? ""}\`)
+      xhr.upload.onprogress = (e) => onProgress(e.loaded / e.total)
+      xhr.onload = () => (xhr.status < 300 ? resolve(JSON.parse(xhr.response)) : reject(new Error("Upload failed")))
+      xhr.onerror = () => reject(new Error("Connection lost during upload."))
+      signal.addEventListener("abort", () => xhr.abort())
+      xhr.send(file)
+    }),
+}
+
+export default function Drive() {
+  return <Files dataSource={storage} />
+}`,
+    spec: [
+      ["Browse", "My files, Recent, Starred, Shared and Trash, breadcrumbs, search in the folder, sort, and grid or list view, with a storage meter."],
+      ["Select", "Click, Ctrl or Cmd-click and Shift-click, a bulk action bar, and a menu on right-click, the ⋯ button, Shift+F10 or the menu key."],
+      ["Organise", "New folder, rename with the name selected but not the extension, move with a folder picker that will not move a folder into itself, star, trash with undo, restore and delete forever."],
+      ["Upload", "Drop files anywhere or pick them, see progress per file, cancel, and retry the ones that failed."],
+      ["Keyboard", "Arrow keys, Enter to open, Space to select, Delete, F2 to rename, Ctrl+A, Esc."],
+      ["Install", "npx shadcn@latest add @dens-pro/files"],
+    ] as [string, string][],
+  },
+  music: {
+    title: "Music",
+    lead: "A music app on the free Music Player. Your API supplies the catalogue and the listener's library; the template handles pages, the queue and playback.",
+    view: "music" as View,
+    height: 800,
+    usage: `import { Music } from "@/components/dens-pro/music/music"
+import type { MusicDataSource } from "@/components/dens-pro/music/sample-data"
+
+const get = (path: string, signal?: AbortSignal) =>
+  fetch(\`/api/music\${path}\`, { signal }).then((r) => {
+    if (!r.ok) throw new Error(\`Music did not load (\${r.status})\`)
+    return r.json()
+  })
+const send = (path: string, body: unknown) => fetch(\`/api/music\${path}\`, { method: "POST", body: JSON.stringify(body) }).then((r) => r.json())
+
+// Every song carries its own audio URL in \`src\`.
+const music: MusicDataSource = {
+  home: (signal) => get("/home", signal),
+  album: (id, signal) => get(\`/albums/\${id}\`, signal),
+  playlist: (id, signal) => get(\`/playlists/\${id}\`, signal),
+  artist: (id, signal) => get(\`/artists/\${id}\`, signal),
+  search: (q, signal) => get(\`/search?q=\${encodeURIComponent(q)}\`, signal),
+  genres: () => get("/genres"),
+  library: (signal) => get("/me/library", signal),
+  setLiked: (songId, liked) => send("/me/liked", { songId, liked }),
+  setSaved: (kind, id, saved) => send("/me/saved", { kind, id, saved }),
+  createPlaylist: (title) => send("/me/playlists", { title }),
+  addToPlaylist: (playlistId, songIds) => send(\`/playlists/\${playlistId}/songs\`, { songIds }),
+}
+
+export default function Listen() {
+  return <Music dataSource={music} appName="Music" />
+}`,
+    spec: [
+      ["Pages", "Home with recent items and shelves, search with mood tiles, album, playlist, artist, liked songs and the library, with back and forward."],
+      ["Playback", "Runs on the free MusicPlayerProvider: shuffle, repeat, seek, volume, media keys and lock-screen controls."],
+      ["Queue", "Play next, add to queue, remove and clear, shown in a side panel or a sheet."],
+      ["Library", "Like songs, save albums, playlists and artists, create playlists and add songs to them, each with a toast."],
+      ["Phones", "Tab bar, mini player and a full-screen player sheet."],
+      ["Install", "npx shadcn@latest add @dens-pro/music"],
+    ] as [string, string][],
+  },
+  streaming: {
+    title: "Streaming",
+    lead: "A video-on-demand app on the free Video Player. Your API supplies titles, playback URLs and the viewer's progress; the template handles browsing and the watch view.",
+    view: "streaming" as View,
+    height: 820,
+    usage: `import { Streaming } from "@/components/dens-pro/streaming/streaming"
+import type { StreamingDataSource } from "@/components/dens-pro/streaming/sample-data"
+
+const get = (path: string, signal?: AbortSignal) =>
+  fetch(\`/api/tv\${path}\`, { signal }).then((r) => {
+    if (!r.ok) throw new Error(\`The catalogue did not load (\${r.status})\`)
+    return r.json()
+  })
+const send = (path: string, body: unknown) => fetch(\`/api/tv\${path}\`, { method: "POST", body: JSON.stringify(body) }).then(() => {})
+
+// Episodes carry src, captions, and optional introEnd and creditsAt in seconds.
+const tv: StreamingDataSource = {
+  home: (signal) => get("/home", signal), // { featured, rows: [{ id, title, items }] }
+  title: (id, signal) => get(\`/titles/\${id}\`, signal),
+  browse: (kind, signal) => get(\`/browse/\${kind}\`, signal),
+  search: (q, signal) => get(\`/search?q=\${encodeURIComponent(q)}\`, signal),
+  continueWatching: (signal) => get("/me/continue", signal),
+  saveProgress: (p) => send("/me/progress", p),
+  myList: (signal) => get("/me/list", signal),
+  setInList: (titleId, on) => send("/me/list", { titleId, on }),
+}
+
+export default function Watch() {
+  return <Streaming dataSource={tv} appName="Reel" />
+}`,
+    spec: [
+      ["Browse", "Featured title, continue watching with progress, titled rows, series and films with genre filters, search and My list."],
+      ["Title page", "Season picker, episodes with progress bars, cast and details, and more like this."],
+      ["Watch", "Runs on the free Video Player with captions, speed and picture-in-picture, resumes where the viewer stopped, and saves progress as they watch."],
+      ["Episode flow", "Skip intro while the intro plays, then a next-episode card with an eight-second countdown and Watch credits."],
+      ["Artwork", "Uses your poster and backdrop URLs, and draws artwork in the Dens-UI palette for titles that have none."],
+      ["Install", "npx shadcn@latest add @dens-pro/streaming"],
+    ] as [string, string][],
+  },
 } as const
 
 export function isProItem(name: string): name is keyof typeof items {
@@ -342,7 +596,12 @@ export function ProItemPage({ name }: { name: keyof typeof items }) {
           <TabsTrigger value="usage">Usage</TabsTrigger>
         </TabsList>
         <TabsContent value="preview">
-          <LivePreview view={it.view} title={`Dens-UI Pro ${it.title.toLowerCase()}, live preview`} height={it.view === "data-table" ? 720 : 780} />
+          <LivePreview
+            view={it.view}
+            title={`Dens-UI Pro ${it.title.toLowerCase()}, live preview`}
+            height={"height" in it ? it.height : it.view === "data-table" ? 720 : 780}
+            caption={it.view === "trading" ? TRADING_CAPTION : SAMPLE_CAPTION}
+          />
         </TabsContent>
         <TabsContent value="usage">
           <CodeBlock code={it.usage} title="Usage" maxHeight={640} />
