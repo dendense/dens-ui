@@ -155,7 +155,7 @@ export function DocsLayout({ children }: { children: React.ReactNode }) {
   )
 }
 
-export function PageHeader({ title, lead, className }: { title: string; lead?: React.ReactNode; className?: string }) {
+export function PageHeader({ title, lead, className }: { title: React.ReactNode; lead?: React.ReactNode; className?: string }) {
   return (
     <div className={cn("mb-10 max-w-[68ch]", className)}>
       <h1 className="text-balance text-4xl font-bold tracking-[-0.035em] sm:text-[44px] sm:leading-[1.05]">{title}</h1>

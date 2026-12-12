@@ -233,6 +233,8 @@ A cool teal-gray world carried by one saturated green, punctuated by one warm or
 ### Named Rules
 **The One Accent Rule.** Hermès Orange marks attention and nothing else: a badge, a highlighted action, the item waiting on the user. A screen with orange on more than one or two elements has lost its signal.
 
+**The Pro Wordmark.** The paid product is written "Dens-UI Pro" with "Pro" in Hermès Orange (`text-highlight`), through the `ProName` component in the docs site. It counts as a logotype, so the light-mode contrast of orange on the gray ground (about 2:1) is accepted there and nowhere else. Use it in headings and the home page link only; buttons, prose and labels write the name in the surrounding colour.
+
 **The Two Greens Rule.** `--brand` (#008c8d) is the swatch for fills; `--primary` is the tone that carries or sits behind text. Never put small white text on the swatch, and never paint large brand blocks in the text tone.
 
 **The Tinted Neutral Rule.** Every neutral leans toward the green. Do not introduce neutral grays or #000/#fff text.
