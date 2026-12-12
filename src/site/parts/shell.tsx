@@ -94,6 +94,11 @@ const docsNav = [
       { to: "/pro", label: "Overview and pricing" },
       { to: "/pro/trading-dashboard", label: "Trading dashboard" },
       { to: "/pro/data-table", label: "Data table" },
+      { to: "/pro/storefront", label: "Storefront" },
+      { to: "/pro/mail", label: "Mail" },
+      { to: "/pro/files", label: "Files" },
+      { to: "/pro/music", label: "Music" },
+      { to: "/pro/streaming", label: "Streaming" },
     ],
   },
 ]
