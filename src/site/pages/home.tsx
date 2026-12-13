@@ -97,7 +97,7 @@ export function HomePage() {
               to="/pro"
               className="group w-fit text-pretty rounded-sm text-[14px] text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="font-semibold text-foreground"><ProName /></span>: five app templates, a trading dashboard and a data table
+              <span className="font-semibold text-foreground"><ProName /></span>: app templates, a trading dashboard, and form and interaction kits
               <ArrowRightIcon aria-hidden className="ml-1 inline size-3.5 align-[-2px] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
@@ -189,7 +189,8 @@ export function HomePage() {
                 The free kit gives you the parts. Pro gives you finished apps made from them: an online store, a mail client,
                 file storage, a music app, a streaming app, a trading dashboard and a data table. Each one runs on sample data you
                 swap for your API in one place, with loading, empty and error states, dark mode, phone layouts and keyboard support
-                already done. One-time licence, source in your repo.
+                already done. Pro also adds form and interaction components the free kit does not have. One-time licence, source in
+                your repo.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
