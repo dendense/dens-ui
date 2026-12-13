@@ -18,7 +18,7 @@ const DEMO_ORIGIN = new URL(DEMO_URL).origin
 /** Set when the Polar checkout is live. Until then the pricing shows that sales have not opened. */
 const CHECKOUT_URL: string | null = null
 
-type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming"
+type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit"
 
 const TRADING_CAPTION = "Live, compiled preview with synthetic prices and trades. Not financial advice. The source is not part of this site."
 const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
@@ -139,6 +139,8 @@ const SHOWCASE: { view: View; label: string; to: string; blurb: string; height: 
   { view: "streaming", label: "Streaming", to: "/pro/streaming", height: 820, blurb: "A video app with seasons, resume and a next-episode countdown." },
   { view: "trading", label: "Trading", to: "/pro/trading-dashboard", height: 780, blurb: "A paper-trading screen with a chart, order panel and statistics." },
   { view: "data-table", label: "Data table", to: "/pro/data-table", height: 720, blurb: "A data table with filters, selection, bulk actions and CSV export." },
+  { view: "forms", label: "Form kit", to: "/pro/form-kit", height: 820, blurb: "Combobox, date pickers, masked and number inputs, OTP, a range slider and a multi-step form." },
+  { view: "kit", label: "Interaction kit", to: "/pro/interaction-kit", height: 820, blurb: "Draggable sheets, toasts with undo, a context menu, an upload queue, shortcuts and animated tabs." },
 ]
 
 /** Every Pro item behind one switcher, each running live from the compiled preview. */
@@ -255,7 +257,7 @@ export function ProPage() {
     <article>
       <PageHeader
         title={<ProName />}
-        lead="Complete apps built from the free Dens-UI kit: an online store, a mail client, file storage, a music app, a video streaming app, a trading dashboard and a data table. Each one runs on sample data that you replace with your own API in one place, and already has the parts that take longest to get right: loading, empty and error states, dark mode, phone layouts and keyboard support. You get the source and a licence to ship it in your products."
+        lead="Complete apps built from the free Dens-UI kit: an online store, a mail client, file storage, a music app, a video streaming app, a trading dashboard and a data table. Each one runs on sample data that you replace with your own API in one place, and already has the parts that take longest to get right: loading, empty and error states, dark mode, phone layouts and keyboard support. Pro also adds form and interaction components the free kit does not have. You get the source and a licence to ship it in your products."
         className="mb-6"
       />
       <div className="mb-10 flex flex-wrap gap-3">
@@ -301,6 +303,18 @@ export function ProPage() {
           ["Order panel", "Market, limit and stop orders with stop loss and take profit, lot size from % risk, and one-click position actions."],
           ["Statistics and sessions", "Net profit, win rate, profit factor, drawdown, an equity curve, results per session, and a Tokyo, London and New York session clock."],
           ["Data table", <>Sorting, faceted filters, search, row selection with bulk actions, column visibility, pagination and CSV export.{detailLink("/pro/data-table")}</>],
+        ]}
+      />
+
+      <H2 id="components">Components</H2>
+      <p className="mb-5 max-w-[68ch] text-pretty text-muted-foreground">
+        Single pieces for your own screens, installed one at a time. Each follows the Dens-UI tokens, works with the keyboard and
+        respects reduced motion.
+      </p>
+      <Spec
+        rows={[
+          ["Form kit", <>Combobox and Multi-select, Tag Input, Date Picker and Date Range Picker, OTP Input, Number Input, Masked Input, Range Slider and Stepper.{detailLink("/pro/form-kit")}</>],
+          ["Interaction kit", <>Sheet with drag and snap points, Toast with undo and promises, Context Menu, Upload Queue, Hotkeys with a help dialog, Animated Tabs and Number Flow.{detailLink("/pro/interaction-kit")}</>],
         ]}
       />
       <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
@@ -625,6 +639,103 @@ export default function Watch() {
       ["Episode flow", "Skip intro while the intro plays, then a next-episode card with an eight-second countdown and Watch credits."],
       ["Artwork", "Uses your poster and backdrop URLs, and draws artwork in the Dens-UI palette for titles that have none."],
       ["Install", "npx shadcn@latest add @dens-pro/streaming"],
+    ] as [string, string][],
+  },
+  "form-kit": {
+    title: "Form kit",
+    lead: "The form fields that take longest to get right, in the Dens-UI style: search-as-you-type selects, dates typed in the reader's own order, inputs that format as you type, and multi-step forms that check each step.",
+    view: "forms" as View,
+    height: 820,
+    usage: `import { Combobox } from "@/components/dens-pro/combobox/combobox"
+import { DateRangePicker, futurePresets } from "@/components/dens-pro/date-picker/date-picker"
+import { MaskedInput, MASKS } from "@/components/dens-pro/masked-input/masked-input"
+import { Stepper, StepperNav, StepperPanel, StepperFooter, type StepDef } from "@/components/dens-pro/stepper/stepper"
+
+const steps: StepDef[] = [
+  // validate() returns a message to stay on the step, or nothing to move on. It may be async.
+  { id: "trip", title: "Your trip", validate: () => (!city ? "Pick a city." : undefined) },
+  { id: "pay", title: "Payment", validate: async () => (await checkCard(card)) ? undefined : "Check the card number." },
+]
+
+export function Booking() {
+  return (
+    <Stepper steps={steps} onComplete={submit}>
+      <StepperNav label="Booking steps" />
+      <StepperPanel id="trip">
+        <Combobox options={cities} value={city} onValueChange={setCity} placeholder="Search cities" />
+        <DateRangePicker value={range} onValueChange={setRange} min={new Date()} presets={futurePresets(new Date())} />
+      </StepperPanel>
+      <StepperPanel id="pay">
+        {/* value and onValueChange carry the raw digits; the field shows them grouped. */}
+        <MaskedInput mask={MASKS.card} value={card} onValueChange={setCard} />
+      </StepperPanel>
+      <StepperFooter finishLabel="Book" />
+    </Stepper>
+  )
+}`,
+    spec: [
+      ["Combobox", "Single and multi-select with ranked, highlighted matches, groups, adding a typed value, server search with debounce, loading and error states, and a virtualised list for 10,000+ options."],
+      ["Tag Input", "Turns typed or pasted text into chips on Enter, comma or paste, checks each one, and puts the last chip back for editing on Backspace."],
+      ["Date pickers", "Typed dates in the locale's order with a calendar to pick from. The range picker has presets, two months on wide screens and one on phones, closed days, and Apply. Built on date-fns."],
+      ["OTP Input", "Code boxes over one real input, so paste and SMS autofill work, with groups and a shake on a wrong code."],
+      ["Number and Masked Input", "A locale-aware spinbutton with Shift and Alt steps, hold-to-repeat buttons and a label you drag to change the value. Masks for phone, card (with a Luhn check), dates, NPWP and Rupiah that keep the caret in place and hand you the raw value."],
+      ["Range Slider", "Two thumbs over a histogram of your data, marks to snap to, value bubbles while dragging, and number fields that stay in step."],
+      ["Stepper", "Steps that check themselves before moving on (async checks too), sliding panels, focus on the first problem, a compact phone layout, and a draft kept in localStorage."],
+      ["Keyboard", "Every field follows its ARIA pattern: arrow keys in lists and calendar grids, Page Up and Page Down, Home and End, and Escape to back out."],
+      ["Install", "Each piece on its own, for example npx shadcn@latest add @dens-pro/combobox or @dens-pro/date-picker."],
+    ] as [string, string][],
+  },
+  "interaction-kit": {
+    title: "Interaction kit",
+    lead: "The moving parts that make an app feel finished: sheets you can drag, toasts you can undo, a right-click menu, uploads with progress, keyboard shortcuts and tabs that animate. The motion is written in-house, with no animation library.",
+    view: "kit" as View,
+    height: 820,
+    usage: `import { ToastProvider, useToast } from "@/components/dens-pro/toast/toast"
+import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetBody } from "@/components/dens-pro/sheet/sheet"
+import { HotkeysProvider, useHotkeys } from "@/components/dens-pro/hotkeys/hotkeys"
+
+// Wrap the app once.
+export function Providers({ children }: { children: React.ReactNode }) {
+  return (
+    <ToastProvider>
+      <HotkeysProvider>{children}</HotkeysProvider>
+    </ToastProvider>
+  )
+}
+
+export function Inbox() {
+  const toast = useToast()
+  const archive = (id: string) => {
+    api.archive(id)
+    toast({ title: "Conversation archived", action: { label: "Undo", onClick: () => api.restore(id) } })
+  }
+  // "?" opens a dialog that lists every registered shortcut.
+  useHotkeys([{ keys: "e", description: "Archive", group: "Mail", handler: () => archive(selected) }])
+
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button>Filters</Button>
+      </SheetTrigger>
+      {/* On phones: opens at half height, pull up to full, flick down to close. */}
+      <SheetContent side="bottom" snapPoints={[0.5, 1]}>
+        <SheetHeader>
+          <SheetTitle>Filters</SheetTitle>
+        </SheetHeader>
+        <SheetBody>…</SheetBody>
+      </SheetContent>
+    </Sheet>
+  )
+}`,
+    spec: [
+      ["Sheet", "Opens from any side, follows the finger, closes on a flick, and on phones rests at snap points such as half and full height."],
+      ["Toast", "Stacks with a swipe to dismiss, pauses while hovered, takes an action such as Undo, and follows a promise from loading to done or failed."],
+      ["Context Menu", "Opens on right-click, long-press, Shift+F10 or the menu key, with submenus, checkable items and shortcuts shown."],
+      ["Upload Queue", "A drop zone, file type and size checks, a set number of uploads at once, progress per file, cancel and retry."],
+      ["Hotkeys", "Register shortcuts per screen with useHotkeys. Keys show as ⌘ on Apple and Ctrl elsewhere, typing in fields is left alone, and ? lists them all."],
+      ["Animated Tabs and Number Flow", "An indicator that slides between tabs, panels that slide in the direction you moved, and numbers that roll from one value to the next."],
+      ["Motion", "Springs and drag tracking in plain React hooks, animating only transform and opacity. Reduced motion turns movement into fades."],
+      ["Install", "Each piece on its own, for example npx shadcn@latest add @dens-pro/sheet or @dens-pro/toast."],
     ] as [string, string][],
   },
 } as const
