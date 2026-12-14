@@ -99,8 +99,11 @@ const docsNav = [
       { to: "/pro/files", label: "Files" },
       { to: "/pro/music", label: "Music" },
       { to: "/pro/streaming", label: "Streaming" },
+      { to: "/pro/ai-chat-app", label: "AI Chat" },
       { to: "/pro/form-kit", label: "Form kit" },
       { to: "/pro/interaction-kit", label: "Interaction kit" },
+      { to: "/pro/ai-kit", label: "AI kit" },
+      { to: "/pro/workspace-kit", label: "Workspace kit" },
     ],
   },
 ]
