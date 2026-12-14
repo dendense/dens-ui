@@ -18,7 +18,7 @@ const DEMO_ORIGIN = new URL(DEMO_URL).origin
 /** Set when the Polar checkout is live. Until then the pricing shows that sales have not opened. */
 const CHECKOUT_URL: string | null = null
 
-type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit"
+type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat"
 
 const TRADING_CAPTION = "Live, compiled preview with synthetic prices and trades. Not financial advice. The source is not part of this site."
 const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
@@ -137,10 +137,13 @@ const SHOWCASE: { view: View; label: string; to: string; blurb: string; height: 
   { view: "files", label: "Files", to: "/pro/files", height: 760, blurb: "File storage with uploads, folders, a right-click menu and trash." },
   { view: "music", label: "Music", to: "/pro/music", height: 800, blurb: "A music app with albums, playlists, a library and a play queue." },
   { view: "streaming", label: "Streaming", to: "/pro/streaming", height: 820, blurb: "A video app with seasons, resume and a next-episode countdown." },
+  { view: "chat", label: "AI Chat", to: "/pro/ai-chat-app", height: 780, blurb: "An assistant app with a chat list, model picker, search, export and settings." },
   { view: "trading", label: "Trading", to: "/pro/trading-dashboard", height: 780, blurb: "A paper-trading screen with a chart, order panel and statistics." },
   { view: "data-table", label: "Data table", to: "/pro/data-table", height: 720, blurb: "A data table with filters, selection, bulk actions and CSV export." },
   { view: "forms", label: "Form kit", to: "/pro/form-kit", height: 820, blurb: "Combobox, date pickers, masked and number inputs, OTP, a range slider and a multi-step form." },
   { view: "kit", label: "Interaction kit", to: "/pro/interaction-kit", height: 820, blurb: "Draggable sheets, toasts with undo, a context menu, an upload queue, shortcuts and animated tabs." },
+  { view: "ai", label: "AI kit", to: "/pro/ai-kit", height: 780, blurb: "A streaming chat for your own model and a command palette with nested pages." },
+  { view: "workspace", label: "Workspace kit", to: "/pro/workspace-kit", height: 820, blurb: "An app shell, a data grid for 100,000 rows, settings pages and a notification center." },
 ]
 
 /** Every Pro item behind one switcher, each running live from the compiled preview. */
@@ -257,7 +260,7 @@ export function ProPage() {
     <article>
       <PageHeader
         title={<ProName />}
-        lead="Complete apps built from the free Dens-UI kit: an online store, a mail client, file storage, a music app, a video streaming app, a trading dashboard and a data table. Each one runs on sample data that you replace with your own API in one place, and already has the parts that take longest to get right: loading, empty and error states, dark mode, phone layouts and keyboard support. Pro also adds form and interaction components the free kit does not have. You get the source and a licence to ship it in your products."
+        lead="Complete apps built from the free Dens-UI kit: an online store, a mail client, file storage, a music app, a video streaming app, an AI assistant, a trading dashboard and a data table. Each one runs on sample data that you replace with your own API in one place, and already has the parts that take longest to get right: loading, empty and error states, dark mode, phone layouts and keyboard support. Pro also adds form, interaction, AI and workspace components the free kit does not have. You get the source and a licence to ship it in your products."
         className="mb-6"
       />
       <div className="mb-10 flex flex-wrap gap-3">
@@ -292,6 +295,7 @@ export function ProPage() {
           ["Files", <>Grid and list views, breadcrumbs, right-click menu, move, rename, trash and restore, and uploads with progress.{detailLink("/pro/files")}</>],
           ["Music", <>Shelves, search, albums, playlists, artists, a library and a play queue, on the free Music Player.{detailLink("/pro/music")}</>],
           ["Streaming", <>Featured title, rows, seasons and episodes, resume, Skip intro and a next-episode countdown, on the free Video Player.{detailLink("/pro/streaming")}</>],
+          ["AI Chat", <>An assistant app for your own model: chat list, model picker, Ctrl or ⌘K search, Markdown export, and settings for instructions, memory, data and usage.{detailLink("/pro/ai-chat-app")}</>],
         ]}
       />
 
@@ -315,6 +319,8 @@ export function ProPage() {
         rows={[
           ["Form kit", <>Combobox and Multi-select, Tag Input, Date Picker and Date Range Picker, OTP Input, Number Input, Masked Input, Range Slider and Stepper.{detailLink("/pro/form-kit")}</>],
           ["Interaction kit", <>Sheet with drag and snap points, Toast with undo and promises, Context Menu, Upload Queue, Hotkeys with a help dialog, Animated Tabs and Number Flow.{detailLink("/pro/interaction-kit")}</>],
+          ["AI kit", <>AI Chat with streamed Markdown replies, Stop, Retry, attachments and a conversation list, and a Command Palette with nested pages.{detailLink("/pro/ai-kit")}</>],
+          ["Workspace kit", <>App Shell with a resizable sidebar, a Data Grid for 100,000+ rows, ready Settings pages and a Notification Center.{detailLink("/pro/workspace-kit")}</>],
         ]}
       />
       <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
@@ -356,7 +362,7 @@ export function ProPage() {
         rows={[
           ["You can", "Use Pro in any number of your own and client projects, including paid SaaS, and keep using what you received forever."],
           ["You cannot", "Share or resell the source, publish it as a UI kit, theme or template, or share your licence key."],
-          ["Open source parts", "The trading chart runs on TradingView Lightweight Charts (Apache-2.0, logo kept on the chart) and the table on TanStack Table (MIT). Music and Streaming use the free Dens-UI players (MIT)."],
+          ["Open source parts", "The trading chart runs on TradingView Lightweight Charts (Apache-2.0, logo kept on the chart) the tables on TanStack Table and TanStack Virtual (MIT), and the date pickers on date-fns (MIT). Music and Streaming use the free Dens-UI players (MIT)."],
         ]}
       />
       <p className="mt-4 text-[13px] text-muted-foreground">
@@ -736,6 +742,183 @@ export function Inbox() {
       ["Animated Tabs and Number Flow", "An indicator that slides between tabs, panels that slide in the direction you moved, and numbers that roll from one value to the next."],
       ["Motion", "Springs and drag tracking in plain React hooks, animating only transform and opacity. Reduced motion turns movement into fades."],
       ["Install", "Each piece on its own, for example npx shadcn@latest add @dens-pro/sheet or @dens-pro/toast."],
+    ] as [string, string][],
+  },
+  "ai-kit": {
+    title: "AI kit",
+    lead: "A chat for the model you already run and a command palette for every app. You connect your own backend; the kit handles streaming, Markdown, stopping and retrying, the conversation list and the keyboard.",
+    view: "ai" as View,
+    usage: `import { AiChat, type AiChatHandle, type ChatDataSource } from "@/components/dens-pro/ai-chat/ai-chat"
+import { CommandPalette, useCommandPalette, type Command } from "@/components/dens-pro/command-palette/command-palette"
+
+const api = (path: string, init?: RequestInit) =>
+  fetch(\`/api/chat\${path}\`, init).then((r) => {
+    if (!r.ok) throw new Error(\`Chats did not load (\${r.status})\`)
+    return r.json()
+  })
+
+const chat: ChatDataSource = {
+  listConversations: (signal) => api("/conversations", { signal }),
+  loadMessages: (id, signal) => api(\`/conversations/\${id}/messages\`, { signal }),
+  createConversation: (first) => api("/conversations", { method: "POST", body: JSON.stringify({ first }) }),
+  // Yield the reply as Markdown chunks. Stop aborts the signal; partial text stays on screen.
+  async *reply({ conversationId, messages, signal }) {
+    const res = await fetch(\`/api/chat/\${conversationId}/reply\`, { method: "POST", body: JSON.stringify({ messages }), signal })
+    if (!res.ok || !res.body) throw new Error("The reply did not start. Try again.")
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) return
+      yield value
+    }
+  },
+}
+
+export default function Assistant() {
+  const chatRef = React.useRef<AiChatHandle>(null)
+  const palette = useCommandPalette() // Ctrl+K, or ⌘K on Apple devices
+  const commands: Command[] = [
+    { id: "new", label: "New chat", shortcut: "mod+shift+o", run: () => chatRef.current?.newChat() },
+    {
+      id: "projects",
+      label: "Open project",
+      // A function loads the nested page when it opens.
+      children: async (signal) =>
+        (await api("/projects", { signal })).map((p: { id: string; name: string }) => ({
+          id: p.id,
+          label: p.name,
+          run: () => location.assign(\`/projects/\${p.id}\`),
+        })),
+    },
+  ]
+
+  return (
+    <>
+      <AiChat ref={chatRef} dataSource={chat} appName="Assistant" suggestions={["Summarise this week", "Draft a reply"]} />
+      <CommandPalette open={palette.open} onOpenChange={palette.setOpen} commands={commands} />
+    </>
+  )
+}`,
+    spec: [
+      ["Streaming", "Replies arrive token by token from an async iterator you write, and render as safe Markdown with tables, lists and code blocks that highlight and copy."],
+      ["Control", "Stop keeps the partial reply, Regenerate asks again, and a failed reply shows its error with Retry. The thread follows the reply until the reader scrolls up."],
+      ["Composer", "Grows with the text, sends on Enter and adds a line on Shift+Enter, takes pasted or dropped files, and offers suggested prompts on an empty chat."],
+      ["Conversations", "Grouped by day, with rename, delete and undo. useConversations lets your own sidebar show the list while AI Chat shows the thread."],
+      ["Command Palette", "Ranked search with the matched letters marked, groups, nested pages that slide in (loaded on open if you pass a function), recent commands, and commands that run async with a spinner and inline errors."],
+      ["Install", "Each piece on its own: npx shadcn@latest add @dens-pro/ai-chat or @dens-pro/command-palette."],
+    ] as [string, string][],
+  },
+  "workspace-kit": {
+    title: "Workspace kit",
+    lead: "The frame and the heavy parts of a work app: a sidebar you can resize and fold, a grid that stays fast at 100,000 rows, the settings pages every product needs, and a notification center.",
+    view: "workspace" as View,
+    height: 820,
+    usage: `import { AppShell, type NavGroup } from "@/components/dens-pro/app-shell/app-shell"
+import { DataGrid, type GridColumn } from "@/components/dens-pro/data-grid/data-grid"
+import { NotificationBell } from "@/components/dens-pro/notification-center/notification-center"
+
+type Order = { id: string; customer: string; region: string; status: string; total: number }
+
+const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })
+
+const columns: GridColumn<Order>[] = [
+  { id: "id", header: "Order", value: (o) => o.id, pin: "left", width: 110 },
+  { id: "customer", header: "Customer", value: (o) => o.customer, editor: "text", validate: (v) => (String(v).trim() ? null : "Enter a name.") },
+  { id: "region", header: "Region", value: (o) => o.region, groupable: true },
+  { id: "status", header: "Status", value: (o) => o.status, editor: { options: [{ label: "Paid", value: "paid" }, { label: "Refunded", value: "refunded" }] } },
+  { id: "total", header: "Total", value: (o) => o.total, align: "right", aggregate: "sum", format: (v: number) => usd.format(v) },
+]
+
+const nav: NavGroup[] = [
+  { items: [{ id: "orders", label: "Orders", icon: <ReceiptIcon />, href: "/orders" }, { id: "customers", label: "Customers", icon: <UsersIcon />, href: "/customers" }] },
+]
+
+export function Orders({ rows, notifications }: { rows: Order[]; notifications: AppNotification[] }) {
+  return (
+    <AppShell
+      brand={({ rail }) => <Logo compact={rail} />}
+      nav={nav}
+      activeId="orders"
+      storageKey="admin-shell" // remembers the width and whether the sidebar is folded
+      header={
+        <div className="flex flex-1 items-center justify-between">
+          <h1 className="text-lg font-semibold">Orders</h1>
+          <NotificationBell notifications={notifications} onMarkRead={api.markRead} onMarkAllRead={api.markAllRead} />
+        </div>
+      }
+    >
+      <DataGrid
+        label="Orders"
+        rows={rows}
+        columns={columns}
+        getRowId={(o) => o.id}
+        defaultGrouping={["region"]}
+        storageKey="orders-grid" // remembers widths, order and pinning
+        // Throw to refuse an edit; the message shows on the cell.
+        onCellEdit={(o, column, value) => api.updateOrder(o.id, { [column]: value })}
+      />
+    </AppShell>
+  )
+}`,
+    spec: [
+      ["App Shell", "A sidebar you resize by dragging or with the arrow keys, that folds to an icon rail with Ctrl or ⌘B and remembers its width, a header, and a sheet on phones. SplitView adds a list-and-detail pair that shows one pane at a time on phones."],
+      ["Data Grid", "Virtualised rows for 100,000+ records, columns you resize, drag to reorder and pin left or right, a sticky header, and rows that open to show details. Built on TanStack Table and TanStack Virtual."],
+      ["Edit and copy", "Edit in place with Enter, Tab and Escape, with your own checks and save errors shown on the cell. Select a range of cells to copy as TSV, or paste from a spreadsheet."],
+      ["Group and total", "Group by any column with subtotals on each group row and a totals row at the bottom: sum, count, average, minimum or maximum."],
+      ["Settings", "A layout with section navigation and a save bar for unsaved changes, and ready sections: profile with a photo, password with a strength guide, two-step sign-in and devices, billing with plans and invoices, team invites and roles, API keys shown once, and notification switches per channel."],
+      ["Notification Center", "A bell with the unread count that opens a panel, or a bottom sheet on phones: All and Unread tabs, day groups, mark one or all as read, and items with actions such as Accept that can run async."],
+      ["Keyboard", "The grid follows the ARIA grid pattern with arrow keys, Home, End, Page Up and Page Down. The sidebar edge is a window splitter you move with the arrow keys."],
+      ["Install", "Each piece on its own: npx shadcn@latest add @dens-pro/app-shell, @dens-pro/data-grid, @dens-pro/settings or @dens-pro/notification-center."],
+    ] as [string, string][],
+  },
+  "ai-chat-app": {
+    title: "AI Chat",
+    lead: "An assistant app ready to put your model behind: a chat list that folds away, a model picker, search across chats, export, and the settings people expect. Built from the AI kit and the Workspace kit, and connected with the same ChatDataSource as AI Chat.",
+    view: "chat" as View,
+    usage: `import { AiChatApp } from "@/components/dens-pro/ai-chat-app/ai-chat-app"
+import type { ChatDataSource } from "@/components/dens-pro/ai-chat/ai-chat"
+
+// The same data source as AI Chat. Read the chosen model in reply(),
+// for example from a ref you update in onModelChange.
+const chat: ChatDataSource = {
+  listConversations: (signal) => api("/conversations", { signal }),
+  loadMessages: (id, signal) => api(\`/conversations/\${id}/messages\`, { signal }),
+  createConversation: (first) => api("/conversations", { method: "POST", body: JSON.stringify({ first }) }),
+  reply: (request) => streamReply(request), // an async iterable of Markdown chunks
+  deleteConversation: (id) => api(\`/conversations/\${id}\`, { method: "DELETE" }),
+}
+
+const models = [
+  { id: "swift", name: "Swift", description: "Quick answers for everyday questions." },
+  { id: "deep", name: "Deep", description: "Takes longer and works through harder problems." },
+]
+
+export default function Assistant({ user, usage, prefs }: Props) {
+  return (
+    <AiChatApp
+      dataSource={chat}
+      appName="Assistant"
+      models={models}
+      defaultModel="swift"
+      account={{ name: user.name, email: user.email, plan: user.plan }}
+      usage={{ used: usage.used, limit: usage.limit, resetsAt: usage.resetsAt }} // resetsAt in epoch ms
+      prefs={prefs}
+      // Reject to show the message in the save bar.
+      onSavePrefs={(next) => api("/me/prefs", { method: "PUT", body: JSON.stringify(next) })}
+      onExportAll={() => api("/me/export", { method: "POST" })}
+      onDeleteAll={() => api("/conversations", { method: "DELETE" })}
+      onSignOut={signOut}
+    />
+  )
+}`,
+    spec: [
+      ["Sidebar", "New chat, Search chats and the conversation list in an App Shell sidebar that you resize or fold to an icon rail, and that becomes a sheet on phones. The account button at the bottom opens settings."],
+      ["Chat", "Everything in AI Chat: streamed Markdown replies, Stop, Regenerate and Retry, attachments, suggested prompts, and rename, delete and undo in the list."],
+      ["Header", "A model picker with a line on what each model is for, the chat title, and Export, which saves the open chat as a Markdown file."],
+      ["Search and shortcuts", "Ctrl or ⌘K opens a palette to find chats, start one, use a suggestion, switch model or jump to a settings section. Ctrl or ⌘Shift+O starts a new chat."],
+      ["Settings", "Custom instructions with a character count, tone and memory, the default model, data controls to export or delete every chat (with a confirmation), and an account page with a usage meter and when it resets."],
+      ["States", "Skeletons while chats load, an error with Try again if they do not, an empty list that says what to do, and save errors shown where they happened."],
+      ["Install", "npx shadcn@latest add @dens-pro/ai-chat-app"],
     ] as [string, string][],
   },
 } as const
