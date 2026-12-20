@@ -149,6 +149,10 @@ const docsNav = [
       { to: "/pro/ai-kit", label: "AI kit" },
       { to: "/pro/workspace-kit", label: "Workspace kit" },
       { to: "/pro/effects-kit", label: "Effects kit" },
+      { to: "/pro/controls-kit", label: "Controls kit" },
+      { to: "/pro/form-field", label: "Form Field" },
+      { to: "/pro/display-set", label: "Display set" },
+      { to: "/pro/smart-navbar", label: "Smart Navbar" },
     ],
   },
 ]

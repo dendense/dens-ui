@@ -24,7 +24,7 @@ const CHECKOUT_URL: string | null = null
 const ORDER_URL: string | null = "https://docs.google.com/forms/d/e/1FAIpQLSf24zSbvAYhQaNahQ7w8tbLN7SgogF_LKpcsdWprJl_sVUYCA/viewform"
 const MANUAL = !CHECKOUT_URL && !!ORDER_URL
 
-type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat" | "effects"
+type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat" | "effects" | "controls" | "display" | "navbar"
 
 const TRADING_CAPTION = "Live, compiled preview with synthetic prices and trades. Not financial advice. The source is not part of this site."
 const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
@@ -175,6 +175,9 @@ export const SHOWCASE: { view: View; group: ShowcaseGroup; label: string; to: st
   { view: "kit", group: "components", label: "Interaction kit", to: "/pro/interaction-kit", height: 820, blurb: "Draggable sheets, toasts with undo, a context menu, an upload queue, shortcuts and animated tabs." },
   { view: "ai", group: "components", label: "AI kit", to: "/pro/ai-kit", height: 780, blurb: "A streaming chat for your own model and a command palette with nested pages." },
   { view: "workspace", group: "components", label: "Workspace kit", to: "/pro/workspace-kit", height: 820, blurb: "An app shell, a data grid for 100,000 rows, settings pages and a notification center." },
+  { view: "controls", group: "components", label: "Controls kit", to: "/pro/controls-kit", height: 820, blurb: "Buttons that show their progress, select-all checkboxes, choice cards, saving switches and typed confirmations." },
+  { view: "display", group: "components", label: "Display set", to: "/pro/display-set", height: 820, blurb: "Cards that open into a detail view, a swipeable stack, skeletons drawn from your layout and a fast masonry feed." },
+  { view: "navbar", group: "components", label: "Smart Navbar", to: "/pro/smart-navbar", height: 820, blurb: "A navbar that hides on scroll down, returns on scroll up, turns solid after the hero and marks the section in view." },
   { view: "effects", group: "components", label: "Effects kit", to: "/pro/effects-kit", height: 820, blurb: "Halftone and dithering filters for pictures, and dot grids and dithered fields for backgrounds." },
 ]
 
@@ -409,6 +412,10 @@ export function ProPage() {
             ["Interaction kit", <>Sheet with drag and snap points, Toast with undo and promises, Context Menu, Upload Queue, Hotkeys with a help dialog, Animated Tabs and Number Flow.{detailLink("/pro/interaction-kit")}</>],
             ["AI kit", <>AI Chat with streamed Markdown replies, Stop, Retry, attachments and a conversation list, and a Command Palette with nested pages.{detailLink("/pro/ai-kit")}</>],
             ["Workspace kit", <>App Shell with a resizable sidebar, a Data Grid for 100,000+ rows, ready Settings pages and a Notification Center.{detailLink("/pro/workspace-kit")}</>],
+            ["Controls kit", <>Action, Copy and Split Button, Checkbox Group, Choice Cards and Segmented Control, Async Switch, Password Input, Confirm Flow and Filter Menu.{detailLink("/pro/controls-kit")}</>],
+            ["Form Field", <>Label, hint, error and character count wired to any control, error timing, an error summary and server errors on the right field.{detailLink("/pro/form-field")}</>],
+            ["Display set", <>Expandable Card, Card Stack, Auto Skeleton and a virtualised Masonry Feed with optimistic saves.{detailLink("/pro/display-set")}</>],
+            ["Smart Navbar", <>The free Navbar with hide on scroll, a look that changes after the hero, reading progress and scroll spy.{detailLink("/pro/smart-navbar")}</>],
             ["Effects kit", <>Halftone Dots, Halftone CMYK and Image Dithering for pictures, and Dither Field and Dot Grid for backgrounds, in your theme colours.{detailLink("/pro/effects-kit")}</>],
           ]}
         />
@@ -1014,6 +1021,180 @@ export default function Assistant({ user, usage, prefs }: Props) {
       ["Settings", "Custom instructions with a character count, tone and memory, the default model, data controls to export or delete every chat (with a confirmation), and an account page with a usage meter and when it resets."],
       ["States", "Skeletons while chats load, an error with Try again if they do not, an empty list that says what to do, and save errors shown where they happened."],
       ["Install", "npx shadcn@latest add @dens-pro/ai-chat-app"],
+    ] as [string, string][],
+  },
+  "controls-kit": {
+    title: "Controls kit",
+    lead: "The everyday controls, finished: buttons that show their own progress, selections that scale from three options to thirty, switches that save to a server, and confirmations for the actions that cannot be undone.",
+    view: "controls" as View,
+    height: 820,
+    usage: `import { ActionButton } from "@/components/dens-pro/action-button/action-button"
+import { AsyncSwitch, SettingRow } from "@/components/dens-pro/async-switch/async-switch"
+import { ConfirmDialog } from "@/components/dens-pro/confirm-flow/confirm-flow"
+import { Button } from "@/components/ui/button"
+
+export function Danger({ project }: { project: { name: string } }) {
+  return (
+    <>
+      {/* Shows loading, then success or the error, and keeps its width. */}
+      <ActionButton onAction={() => api.publish()} successLabel="Published">
+        Publish
+      </ActionButton>
+
+      {/* Flips at once and flips back with a message if the server says no. */}
+      <SettingRow title="Email digests" description="A summary every Monday.">
+        {(ids) => <AsyncSwitch checked={digest} onCheckedChange={(on) => api.setDigest(on)} aria-labelledby={ids.labelId} />}
+      </SettingRow>
+
+      <ConfirmDialog
+        trigger={<Button variant="destructive">Delete project</Button>}
+        title="Delete this project?"
+        destructive
+        typeToConfirm={project.name}
+        onConfirm={() => api.deleteProject()}
+      />
+    </>
+  )
+}`,
+    spec: [
+      ["Action, Copy and Split Button", "Loading, success and error states at a fixed width, an optional second press or press-and-hold to confirm, a copy button that says so, and a main action with a menu of the rest."],
+      ["Checkbox Group", "Select all with a mixed state, Shift+click to set a range, a limit on how many, and a card layout."],
+      ["Choice Cards and Segmented Control", "Radio cards with a description, price and note for plan pickers, and a segmented control whose marker slides to the choice."],
+      ["Async Switch", "Changes at once, shows that it is saving, and returns to the old value with a message when the server fails. A ready setting row ties the label and hint to it."],
+      ["Password Input", "Show and hide, a strength meter whose rules are written out, a Caps Lock warning, and a check that two fields match."],
+      ["Confirm Flow", "A confirm dialog that can ask for a typed name, keeps the dialog open with the error if the action fails, and becomes a bottom sheet on phones."],
+      ["Filter Menu", "A menu you type into to filter, with highlighted matches, action, checkbox and radio sections, and items loaded from a server."],
+      ["Install", "Each piece on its own, for example npx shadcn@latest add @dens-pro/action-button or @dens-pro/confirm-flow."],
+    ] as [string, string][],
+  },
+  "form-field": {
+    title: "Form Field",
+    lead: "The wiring around a field: label, hint, error and character count joined to the control for screen readers, errors shown at the right moment, and server errors placed on the field they belong to.",
+    view: "forms" as View,
+    height: 820,
+    usage: `import { ErrorSummary, Form, FormField, FormSubmit } from "@/components/dens-pro/form-field/form-field"
+import { FieldErrors, email, minLength, required, validateWith } from "@/components/dens-pro/form-field/rules"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+
+const rules = {
+  name: [required("Enter your name.")],
+  email: [required("Enter your email."), email("Check the email address.")],
+  bio: [minLength(20, "Write at least 20 characters.")],
+}
+
+export function Signup() {
+  return (
+    <Form
+      validate={(data) => validateWith(rules, data)}
+      onValidSubmit={async (data) => {
+        const res = await api.signup(data)
+        // Errors from the server land on their own fields.
+        if (res.errors) throw new FieldErrors(res.errors)
+      }}
+    >
+      <ErrorSummary />
+      <FormField name="name" label="Name" required>
+        <Input name="name" autoComplete="name" />
+      </FormField>
+      <FormField name="email" label="Email" required>
+        <Input name="email" type="email" autoComplete="email" />
+      </FormField>
+      <FormField name="bio" label="About you" optional maxLength={160}>
+        <Textarea name="bio" />
+      </FormField>
+      <FormSubmit pendingLabel="Creating account">Create account</FormSubmit>
+    </Form>
+  )
+}`,
+    spec: [
+      ["Wiring", "id, aria-describedby, aria-invalid and aria-required reach the control on their own. Controls with other props, such as the Pro Combobox, take a render function."],
+      ["Timing", "A field shows its error once it has been left, not while it is first typed in. After a submit, errors update as the reader fixes them."],
+      ["On submit", "Focus moves to the first field with a problem, or to an error summary whose links jump to each field."],
+      ["Server errors", "Throw FieldErrors from your submit handler and each message shows under its field, clearing when that field is edited. Zod and Valibot issues convert with issuesToErrors."],
+      ["Character count", "A count against a limit that turns to a warning near the end, with the remaining characters read out politely."],
+      ["Install", "npx shadcn@latest add @dens-pro/form-field"],
+    ] as [string, string][],
+  },
+  "display-set": {
+    title: "Display set",
+    lead: "Ways to show content that feel alive: cards that open into their detail view, a stack you swipe through, skeletons drawn from your real layout, and a feed that stays fast at any length.",
+    view: "display" as View,
+    height: 820,
+    usage: `import { ExpandableCard } from "@/components/dens-pro/expandable-card/expandable-card"
+import { AutoSkeleton } from "@/components/dens-pro/auto-skeleton/auto-skeleton"
+import { MasonryFeed, SaveToggle } from "@/components/dens-pro/masonry-feed/masonry-feed"
+
+export function Stories({ story }: { story: Story }) {
+  return (
+    // The picture travels from the card into the detail view and back.
+    <ExpandableCard title={story.title} media={<img src={story.cover} alt="" />} preview={<p>{story.summary}</p>}>
+      <Article story={story} />
+    </ExpandableCard>
+  )
+}
+
+export function Profile({ member }: { member: Member | null }) {
+  // The skeleton is measured from MemberCard itself, so nothing shifts when the data arrives.
+  return <AutoSkeleton data={member} placeholder={SAMPLE_MEMBER}>{(m) => <MemberCard member={m} />}</AutoSkeleton>
+}
+
+export function Feed({ posts, more, loadMore }: FeedProps) {
+  return (
+    <MasonryFeed
+      items={posts}
+      getKey={(p) => p.id}
+      estimateHeight={(p, width) => width / p.ratio + 96}
+      hasMore={more}
+      loadMore={loadMore}
+      renderItem={(p) => <PostTile post={p} action={<SaveToggle saved={p.saved} onSavedChange={(on) => api.save(p.id, on)} />} />}
+    />
+  )
+}`,
+    spec: [
+      ["Expandable Card", "A card that grows into a full detail view, with its picture moving between the two. Escape, the close button and the back gesture play it in reverse, and focus returns to the card."],
+      ["Card Stack", "Swipe right or left, or use the arrow keys, with a hint while dragging, undo, and each decision read out."],
+      ["Auto Skeleton", "Measures your real component, draws text bars and blocks where its content sits, and crossfades to the content. Pulse or shimmer."],
+      ["Masonry Feed", "Columns that fill shortest first, only the visible tiles rendered, more loaded near the end with a retry when it fails, and skeleton tiles while waiting."],
+      ["Save Toggle", "Bookmarks that change at once and roll back with a message if the server fails."],
+      ["Motion", "Only transform, opacity and clip-path animate, and reduced motion swaps the movement for a fade."],
+      ["Install", "Each piece on its own: npx shadcn@latest add @dens-pro/expandable-card, @dens-pro/auto-skeleton or @dens-pro/masonry-feed."],
+    ] as [string, string][],
+  },
+  "smart-navbar": {
+    title: "Smart Navbar",
+    lead: "The free Navbar with scroll behaviour: it gets out of the way while reading, comes back when wanted, changes its look after the hero, and knows which section is on screen.",
+    view: "navbar" as View,
+    height: 820,
+    usage: `import { SmartNavbar, useScrollSpy } from "@/components/dens-pro/smart-navbar/smart-navbar"
+import { NavbarBrand, NavbarLink, NavbarLinks } from "@/components/ui/navbar"
+
+const sections = ["features", "pricing", "faq"]
+
+export function SiteHeader({ hero }: { hero: React.RefObject<HTMLElement | null> }) {
+  const active = useScrollSpy(sections)
+  return (
+    // Glass over the hero picture, solid once the hero has scrolled away.
+    <SmartNavbar position="fixed" variant="glass" condensedVariant="solid" condenseAfter={hero} progress>
+      <NavbarBrand href="/">Acme</NavbarBrand>
+      <NavbarLinks>
+        {sections.map((id) => (
+          <NavbarLink key={id} href={\`#\${id}\`} active={active === id}>
+            {id}
+          </NavbarLink>
+        ))}
+      </NavbarLinks>
+    </SmartNavbar>
+  )
+}`,
+    spec: [
+      ["Hide and show", "Slides away after a short scroll down and returns on a scroll up or near the top. Small jitters are ignored."],
+      ["Keyboard", "Stays in view while focus is inside it, so tabbing into a hidden bar brings it back."],
+      ["Condense", "After a hero element or a scroll offset, the bar shrinks slightly and crossfades between looks: solid, glass or ink."],
+      ["Reading progress", "An optional line along the bottom edge that fills as the page is read."],
+      ["Scroll spy", "useScrollSpy returns the section in view, for NavbarLink's active state."],
+      ["Motion", "Only transform and opacity animate, and reduced motion drops the slide."],
+      ["Install", "npx shadcn@latest add @dens-pro/smart-navbar"],
     ] as [string, string][],
   },
   "effects-kit": {
