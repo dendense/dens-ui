@@ -256,6 +256,48 @@ export function ThemingPage() {
   )
 }
 
+/** The Pro item that builds on each free component, shown as one link at the bottom of its page. */
+const proFor: Record<string, { to: string; label: string; text: string }> = {
+  button: { to: "/pro/controls-kit", label: "Controls kit", text: "Action Button shows loading, success and errors at a fixed width and can ask for a hold to confirm." },
+  "dropdown-menu": { to: "/pro/controls-kit", label: "Controls kit", text: "Filter Menu adds typing to filter, checkbox and radio sections, and items loaded from a server." },
+  dialog: { to: "/pro/controls-kit", label: "Controls kit", text: "Confirm Flow asks for a typed name before a destructive action and keeps the dialog open if it fails." },
+  input: { to: "/pro/form-kit", label: "Form kit", text: "Masked, Number and OTP inputs, and a searchable Combobox." },
+  label: { to: "/pro/form-field", label: "Form Field", text: "Form Field wires the label, hint, error and character count to the control and places server errors on the right field." },
+  checkbox: { to: "/pro/controls-kit", label: "Controls kit", text: "Checkbox Group adds select all, Shift+click ranges, a limit and a card layout." },
+  "radio-group": { to: "/pro/controls-kit", label: "Controls kit", text: "Choice Cards for plan pickers and a Segmented Control with a sliding marker." },
+  switch: { to: "/pro/controls-kit", label: "Controls kit", text: "Async Switch saves to a server, shows that it is saving and rolls back if the save fails." },
+  select: { to: "/pro/form-kit", label: "Form kit", text: "Combobox and Multi-select with search, groups, server results and long lists." },
+  slider: { to: "/pro/form-kit", label: "Form kit", text: "Range Slider with two thumbs over a histogram of your data." },
+  card: { to: "/pro/display-set", label: "Display set", text: "Expandable Card opens into a detail view, and Card Stack lets readers swipe through cards." },
+  "post-card": { to: "/pro/display-set", label: "Display set", text: "Masonry Feed lays out posts in columns, loads more as the reader scrolls and saves bookmarks at once." },
+  badge: { to: "/pro/interaction-kit", label: "Interaction kit", text: "Number Flow rolls counts from one value to the next." },
+  alert: { to: "/pro/interaction-kit", label: "Interaction kit", text: "Toast with undo and promises, for messages that come and go." },
+  kbd: { to: "/pro/interaction-kit", label: "Interaction kit", text: "Hotkeys registers shortcuts and lists them in a help dialog." },
+  skeleton: { to: "/pro/display-set", label: "Display set", text: "Auto Skeleton draws the skeleton from your real layout and crossfades to the content." },
+  separator: { to: "/pro/workspace-kit", label: "Workspace kit", text: "App Shell includes a split view with a divider you can drag." },
+  chart: { to: "/pro/trading-dashboard", label: "Trading dashboard", text: "A trading chart with an order panel, statistics and a session clock." },
+  table: { to: "/pro/data-table", label: "Data table", text: "Filters, selection, bulk actions and CSV export, and a Data Grid for 100,000 rows in the Workspace kit." },
+  progress: { to: "/pro/interaction-kit", label: "Interaction kit", text: "Upload Queue shows progress for each file, with retry and cancel." },
+  navbar: { to: "/pro/smart-navbar", label: "Smart Navbar", text: "Smart Navbar hides on scroll down, returns on scroll up and turns solid after the hero." },
+  sidebar: { to: "/pro/workspace-kit", label: "Workspace kit", text: "App Shell with a resizable sidebar, settings pages and a notification center." },
+  tabs: { to: "/pro/interaction-kit", label: "Interaction kit", text: "Animated Tabs move their marker between tabs." },
+}
+
+function ProVersion({ slug }: { slug: string }) {
+  const pro = proFor[slug]
+  if (!pro) return null
+  return (
+    <aside aria-label="Pro version" className="mt-12 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-sm">
+      <p className="max-w-[62ch] text-pretty text-muted-foreground">
+        <span className="font-semibold text-foreground">Pro version.</span> {pro.text}
+      </p>
+      <Link to={pro.to} className="flex items-center gap-1.5 font-semibold text-primary hover:underline underline-offset-4">
+        See the {pro.label} <ArrowRightIcon className="size-4" />
+      </Link>
+    </aside>
+  )
+}
+
 export function ComponentPage({ slug }: { slug: string }) {
   const index = components.findIndex((c) => c.slug === slug)
   const doc = components[index]
@@ -355,6 +397,8 @@ export function ComponentPage({ slug }: { slug: string }) {
           </a>
         </p>
       )}
+
+      <ProVersion slug={slug} />
 
       <Pager
         prev={prev ? { to: `/docs/components/${prev.slug}`, label: prev.name } : { to: "/docs/theming", label: "Theming" }}
