@@ -24,7 +24,7 @@ const CHECKOUT_URL: string | null = null
 const ORDER_URL: string | null = "https://docs.google.com/forms/d/e/1FAIpQLSf24zSbvAYhQaNahQ7w8tbLN7SgogF_LKpcsdWprJl_sVUYCA/viewform"
 const MANUAL = !CHECKOUT_URL && !!ORDER_URL
 
-type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat"
+type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat" | "effects"
 
 const TRADING_CAPTION = "Live, compiled preview with synthetic prices and trades. Not financial advice. The source is not part of this site."
 const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
@@ -150,6 +150,7 @@ const SHOWCASE: { view: View; label: string; to: string; blurb: string; height: 
   { view: "kit", label: "Interaction kit", to: "/pro/interaction-kit", height: 820, blurb: "Draggable sheets, toasts with undo, a context menu, an upload queue, shortcuts and animated tabs." },
   { view: "ai", label: "AI kit", to: "/pro/ai-kit", height: 780, blurb: "A streaming chat for your own model and a command palette with nested pages." },
   { view: "workspace", label: "Workspace kit", to: "/pro/workspace-kit", height: 820, blurb: "An app shell, a data grid for 100,000 rows, settings pages and a notification center." },
+  { view: "effects", label: "Effects kit", to: "/pro/effects-kit", height: 820, blurb: "Halftone and dithering filters for pictures, and dot grids and dithered fields for backgrounds." },
 ]
 
 /** Every Pro item behind one switcher, each running live from the compiled preview. */
@@ -339,6 +340,7 @@ export function ProPage() {
           ["Interaction kit", <>Sheet with drag and snap points, Toast with undo and promises, Context Menu, Upload Queue, Hotkeys with a help dialog, Animated Tabs and Number Flow.{detailLink("/pro/interaction-kit")}</>],
           ["AI kit", <>AI Chat with streamed Markdown replies, Stop, Retry, attachments and a conversation list, and a Command Palette with nested pages.{detailLink("/pro/ai-kit")}</>],
           ["Workspace kit", <>App Shell with a resizable sidebar, a Data Grid for 100,000+ rows, ready Settings pages and a Notification Center.{detailLink("/pro/workspace-kit")}</>],
+          ["Effects kit", <>Halftone Dots, Halftone CMYK and Image Dithering for pictures, and Dither Field and Dot Grid for backgrounds, in your theme colours.{detailLink("/pro/effects-kit")}</>],
         ]}
       />
       <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
@@ -959,6 +961,53 @@ export default function Assistant({ user, usage, prefs }: Props) {
       ["Install", "npx shadcn@latest add @dens-pro/ai-chat-app"],
     ] as [string, string][],
   },
+  "effects-kit": {
+    title: "Effects kit",
+    lead: "Print and screen textures drawn on the GPU: halftone and dithering filters for pictures, and dot grids and dithered fields for backgrounds. Colours come from the theme, so every effect follows light and dark mode.",
+    view: "effects" as View,
+    height: 820,
+    usage: `import { DotGrid } from "@/components/dens-pro/effects-kit/dot-grid"
+import { HalftoneDots } from "@/components/dens-pro/effects-kit/halftone-dots"
+import { ImageDithering } from "@/components/dens-pro/effects-kit/image-dithering"
+
+// Backgrounds take children, so text sits on top of the effect.
+export function Hero() {
+  return (
+    <DotGrid preset="subtle" className="rounded-2xl px-6 py-16">
+      <h1>Ship the release notes</h1>
+    </DotGrid>
+  )
+}
+
+// src takes a URL, a File from an input or a drop, or an <img>. Colours are any CSS value.
+export function Cover({ photo }: { photo: File }) {
+  return (
+    <HalftoneDots
+      src={photo}
+      preset="newsprint"
+      colorFront="var(--brand)"
+      alt="Team photo"
+      className="aspect-video rounded-xl"
+    />
+  )
+}
+
+export function Avatar({ url }: { url: string }) {
+  return <ImageDithering src={url} preset="ink" size={2} alt="" className="size-24 rounded-full" />
+}`,
+    spec: [
+      ["Halftone Dots", "Classic, gooey, hollow or soft dots on a square or hex grid, with optional grain, in two theme colours or the picture's own."],
+      ["Halftone CMYK", "Cyan, magenta, yellow and black screens at their print angles, with flood and gain per ink, and a two-ink preset in Mars Green and Hermès Orange."],
+      ["Image Dithering", "Bayer 2x2, 4x4 and 8x8 or random dithering in one to seven tones, in theme colours or the picture's own."],
+      ["Dither Field", "An animated dithered background: noise, warp, dots, wave, ripple, swirl or a lit sphere."],
+      ["Dot Grid", "A still grid of circles, diamonds, squares or triangles, with random size and opacity if you want them."],
+      ["Theme", "Colours are CSS values such as var(--brand), read from the element and read again when the theme changes. Picture effects invert on their own, so a photo stays a positive on a dark ground."],
+      ["Pictures", "A URL, a File or Blob, or an <img>. Pictures from other sites need CORS. A new picture replaces the old one only once it has loaded, so nothing flashes."],
+      ["Performance and access", "WebGL2 with pixel density capped at 2. Drawing stops off screen and in hidden tabs, reduced motion shows a still frame, and without WebGL2 a plain colour shows. Effects are hidden from screen readers unless you pass alt."],
+      ["Install", "npx shadcn@latest add @dens-pro/effects-kit"],
+    ] as [string, string][],
+    credit: { text: "The shaders are modified from Paper Shaders, Apache-2.0. Powered by Paper Shaders:", href: "https://shaders.paper.design" },
+  },
 } as const
 
 export function isProItem(name: string): name is keyof typeof items {
@@ -990,6 +1039,14 @@ export function ProItemPage({ name }: { name: keyof typeof items }) {
       </Tabs>
       <H2>What you get</H2>
       <Spec rows={it.spec} />
+      {"credit" in it && (
+        <p className="mt-4 max-w-[68ch] text-pretty text-sm text-muted-foreground">
+          {it.credit.text}{" "}
+          <a href={it.credit.href} className="underline underline-offset-4 hover:text-foreground">
+            {it.credit.href.replace("https://", "")}
+          </a>
+        </p>
+      )}
       <SourceNote />
     </article>
   )

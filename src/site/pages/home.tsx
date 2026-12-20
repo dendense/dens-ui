@@ -97,7 +97,7 @@ export function HomePage() {
               to="/pro"
               className="group w-fit text-pretty rounded-sm text-[14px] text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="font-semibold text-foreground"><ProName /></span>: app templates, a trading dashboard, and form, interaction, AI and workspace kits
+              <span className="font-semibold text-foreground"><ProName /></span>: app templates, a trading dashboard, and form, interaction, AI, workspace and effects kits
               <ArrowRightIcon aria-hidden className="ml-1 inline size-3.5 align-[-2px] transition-transform group-hover:translate-x-0.5" />
             </Link>
           </div>
