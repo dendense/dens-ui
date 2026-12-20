@@ -206,11 +206,11 @@ export function HomePage() {
         </div>
         {pro ? (
           <figure className="grid w-full gap-3">
-            <div className="aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#0f1716] shadow-raised lg:aspect-square ring-1 ring-border/60">
+            <div className="aspect-[4/3] w-full lg:aspect-square">
               <DemoFrame view="dither-sphere" title="Dither Field from the Dens-UI Pro effects kit, Signal preset" className="size-full" />
             </div>
             <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
-              <span>Dither Field, Signal preset: a live render from the effects kit.</span>
+              <span>Dither Field, Signal preset with no background: a live render from the effects kit.</span>
               <Link to="/pro/effects-kit" className="font-semibold text-foreground underline-offset-4 hover:underline">
                 Effects kit
               </Link>
