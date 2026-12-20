@@ -27,9 +27,32 @@ const MANUAL = !CHECKOUT_URL && !!ORDER_URL
 type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat" | "effects"
 
 const TRADING_CAPTION = "Live, compiled preview with synthetic prices and trades. Not financial advice. The source is not part of this site."
-export const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
+const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
 
-export function LivePreview({
+/**
+ * A bare view of the compiled preview (no device switch, no caption), sized by its container. Used for the Dither
+ * Field in the Pro Mode header on the home page.
+ */
+export function DemoFrame({ view, title, className }: { view: "dither-sphere"; title: string; className?: string }) {
+  const theme = useTheme()
+  const frame = React.useRef<HTMLIFrameElement>(null)
+  const [firstTheme] = React.useState(theme)
+  const sendTheme = React.useCallback(() => {
+    frame.current?.contentWindow?.postMessage({ type: "dens-theme", theme }, DEMO_ORIGIN)
+  }, [theme])
+  React.useEffect(sendTheme, [sendTheme])
+  return (
+    <iframe
+      ref={frame}
+      src={`${DEMO_URL}?view=${view}&embed=1&theme=${firstTheme}`}
+      title={title}
+      onLoad={sendTheme}
+      className={cn("block border-0", className)}
+    />
+  )
+}
+
+function LivePreview({
   view,
   title,
   height = 780,

@@ -14,7 +14,7 @@ import { PaletteSheet, sheetPairs } from "../parts/palette-sheet"
 import { DashboardBlock } from "../blocks/dashboard"
 import { LoginBlock } from "../blocks/login"
 import { HeroPhoto, HeroSplit } from "../blocks/hero"
-import { LivePreview, ProIncluded, ProPlans, ProShowcase, SAMPLE_CAPTION, SHOWCASE } from "./pro"
+import { DemoFrame, ProIncluded, ProPlans, ProShowcase, SHOWCASE } from "./pro"
 import { ProName } from "../parts/brand"
 import { resetProMode, setProMode, useProMode } from "../parts/pro-mode"
 
@@ -205,21 +205,17 @@ export function HomePage() {
           )}
         </div>
         {pro ? (
-          <div className="w-full">
-            <LivePreview
-              view="effects"
-              title="Dens-UI Pro effects kit, live preview"
-              height={560}
-              caption={SAMPLE_CAPTION}
-              actions={
-                <Button variant="ghost" size="sm" asChild>
-                  <Link to="/pro/effects-kit">
-                    Effects kit <ArrowRightIcon />
-                  </Link>
-                </Button>
-              }
-            />
-          </div>
+          <figure className="grid w-full gap-3">
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#0f1716] shadow-raised lg:aspect-square ring-1 ring-border/60">
+              <DemoFrame view="dither-sphere" title="Dither Field from the Dens-UI Pro effects kit, Signal preset" className="size-full" />
+            </div>
+            <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[13px] text-muted-foreground">
+              <span>Dither Field, Signal preset: a live render from the effects kit.</span>
+              <Link to="/pro/effects-kit" className="font-semibold text-foreground underline-offset-4 hover:underline">
+                Effects kit
+              </Link>
+            </figcaption>
+          </figure>
         ) : (
         <div className="w-full">
           <PaletteSheet pair={pair} topSlot={<SheetCard />} />
