@@ -134,5 +134,6 @@ For changes to Dens-UI itself:
 - `DESIGN.md` here is the public copy of the design system. Keep it in sync with the design source of truth when tokens or rules change.
 - The registry in `public/r/` is generated: run `npm run registry` (or `npm run build`) after changing a component in `src/components/ui`, and commit the regenerated JSON.
 - `npm run build` must pass. It builds the registry, type-checks and builds the docs site.
+- Docs sidebar labels: give every new component or docs page a `since` version (`since` in `src/site/catalog.ts`, or on the item in `docsNav` in `src/site/parts/shell.tsx`). It shows "New" while that version is the current `VERSION` in `src/site/lib.tsx`, which is bumped with `package.json` on each release. Items of the Pro plan also get `pro: true`, which shows "Pro".
 - Demo names and numbers in blocks are fictional and must stay labelled as examples. Do not invent customers, download counts or benchmarks.
 - Keep the TradingView attribution on the candlestick, area and line charts (Apache-2.0 licence of Lightweight Charts™).

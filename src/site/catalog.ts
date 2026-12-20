@@ -11,6 +11,8 @@ export type ComponentDoc = {
   usage: string
   api?: ApiRow[]
   notes?: string[]
+  /** the release that added it; the sidebar marks it "New" while that release is current */
+  since?: string
   /** credit for third-party code the component builds on, shown under the notes */
   credit?: { text: string; href: string; label: string }
 }
@@ -350,6 +352,7 @@ export const components: ComponentDoc[] = [
   {
     slug: "post-card",
     name: "Post Card",
+    since: "0.2.0",
     description: "An image-led card for blog posts, articles and case studies, in stacked, horizontal and overlay layouts.",
     demos: [
       { file: "post-card", align: "start" },
@@ -391,6 +394,7 @@ export const components: ComponentDoc[] = [
   {
     slug: "divider",
     name: "Divider",
+    since: "0.2.0",
     description: "The break between page sections: a hairline, a fading line, a labelled rule, three dots or the Mars Green mark.",
     demos: [{ file: "divider" }],
     usage: `import { Divider } from "@/components/ui/divider"
@@ -410,6 +414,7 @@ export const components: ComponentDoc[] = [
   {
     slug: "chart",
     name: "Chart",
+    since: "0.2.0",
     description: "Time series on TradingView lightweight-charts, themed from the Dens-UI tokens: candlesticks for trading, area and line. Bar, donut, ranked bars and a segmented share bar stay plain SVG.",
     demos: [
       { file: "chart-candlestick", title: "Candlestick (trading)", align: "start" },
@@ -462,6 +467,7 @@ export const components: ComponentDoc[] = [
   {
     slug: "slider",
     name: "Slider",
+    since: "0.2.0",
     description: "Pick a value or a range on a track. Also the scrubber and volume control of the media players.",
     demos: [{ file: "slider" }],
     usage: `import { Slider } from "@/components/ui/slider"
@@ -485,6 +491,7 @@ export const components: ComponentDoc[] = [
   {
     slug: "music-player",
     name: "Music Player",
+    since: "0.2.0",
     description: "An audio player with a queue: a Now Playing card, a compact row, an app bottom bar and a playlist that share one <audio> element.",
     demos: [
       { file: "music-player", title: "Card and playlist", align: "start" },
@@ -525,6 +532,7 @@ const tracks: Track[] = [
   {
     slug: "video-player",
     name: "Video Player",
+    since: "0.2.0",
     description: "The native <video> element under Dens-UI controls: scrubber with buffer, volume, speed, captions, picture in picture and full screen.",
     demos: [{ file: "video-player" }],
     usage: `import { VideoPlayer } from "@/components/ui/video-player"
@@ -552,6 +560,7 @@ const tracks: Track[] = [
   {
     slug: "image-carousel",
     name: "Image Carousel",
+    since: "0.2.5",
     description: "An image carousel with three art-directed motions: photos on a turning spiral, screens on a curved cinema wall, and cards that smear into a glass flare as they leave.",
     demos: [
       { file: "image-carousel", title: "Spiral" },

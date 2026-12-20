@@ -3,7 +3,7 @@ import { ArrowRightIcon, MenuIcon, MoonIcon, SunIcon, XIcon } from "lucide-react
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Link, REPO_URL, setTheme, usePath, useTheme } from "../lib"
+import { isNew, Link, REPO_URL, VERSION, setTheme, usePath, useTheme } from "../lib"
 import { componentGroups, components } from "../catalog"
 import { Mark, ProName } from "./brand"
 import { BuyMeACoffee } from "./donate"
@@ -95,7 +95,7 @@ export function TopBar() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <span className="mr-2 hidden font-mono text-xs text-muted-foreground lg:inline">v1.0.0</span>
+          <span className="mr-2 hidden font-mono text-xs text-muted-foreground lg:inline">v{VERSION}</span>
           <BuyMeACoffee />
           <ThemeToggle />
           <GitHubLink />
@@ -105,7 +105,9 @@ export function TopBar() {
   )
 }
 
-const docsNav = [
+type NavItem = { to: string; label: string; since?: string; pro?: boolean }
+
+const docsNav: { label: string; items: NavItem[] }[] = [
   {
     label: "Getting started",
     items: [
@@ -117,7 +119,10 @@ const docsNav = [
   },
   ...componentGroups.map((g) => ({
     label: g.label,
-    items: g.slugs.map((s) => ({ to: `/docs/components/${s}`, label: components.find((c) => c.slug === s)!.name })),
+    items: g.slugs.map((s) => {
+      const c = components.find((x) => x.slug === s)!
+      return { to: `/docs/components/${s}`, label: c.name, since: c.since }
+    }),
   })),
   {
     label: "Blocks",
@@ -133,26 +138,39 @@ const docsNav = [
     label: "Pro",
     items: [
       { to: "/pro", label: "Overview and pricing" },
-      { to: "/pro/trading-dashboard", label: "Trading dashboard" },
-      { to: "/pro/data-table", label: "Data table" },
-      { to: "/pro/storefront", label: "Storefront" },
-      { to: "/pro/mail", label: "Mail" },
-      { to: "/pro/files", label: "Files" },
-      { to: "/pro/music", label: "Music" },
-      { to: "/pro/streaming", label: "Streaming" },
-      { to: "/pro/ai-chat-app", label: "AI Chat" },
-      { to: "/pro/form-kit", label: "Form kit" },
-      { to: "/pro/interaction-kit", label: "Interaction kit" },
-      { to: "/pro/ai-kit", label: "AI kit" },
-      { to: "/pro/workspace-kit", label: "Workspace kit" },
-      { to: "/pro/effects-kit", label: "Effects kit" },
-      { to: "/pro/controls-kit", label: "Controls kit" },
-      { to: "/pro/form-field", label: "Form Field" },
-      { to: "/pro/display-set", label: "Display set" },
-      { to: "/pro/smart-navbar", label: "Smart Navbar" },
+      { to: "/pro/trading-dashboard", label: "Trading dashboard", since: "0.2.5", pro: true },
+      { to: "/pro/data-table", label: "Data table", since: "0.2.5", pro: true },
+      { to: "/pro/storefront", label: "Storefront", since: "0.2.5", pro: true },
+      { to: "/pro/mail", label: "Mail", since: "0.2.5", pro: true },
+      { to: "/pro/files", label: "Files", since: "0.2.5", pro: true },
+      { to: "/pro/music", label: "Music", since: "0.2.5", pro: true },
+      { to: "/pro/streaming", label: "Streaming", since: "0.2.5", pro: true },
+      { to: "/pro/ai-chat-app", label: "AI Chat", since: "1.0.0", pro: true },
+      { to: "/pro/form-kit", label: "Form kit", since: "1.0.0", pro: true },
+      { to: "/pro/interaction-kit", label: "Interaction kit", since: "1.0.0", pro: true },
+      { to: "/pro/ai-kit", label: "AI kit", since: "1.0.0", pro: true },
+      { to: "/pro/workspace-kit", label: "Workspace kit", since: "1.0.0", pro: true },
+      { to: "/pro/effects-kit", label: "Effects kit", since: "1.0.0", pro: true },
+      { to: "/pro/controls-kit", label: "Controls kit", since: "1.0.0", pro: true },
+      { to: "/pro/form-field", label: "Form Field", since: "1.0.0", pro: true },
+      { to: "/pro/display-set", label: "Display set", since: "1.0.0", pro: true },
+      { to: "/pro/smart-navbar", label: "Smart Navbar", since: "1.0.0", pro: true },
     ],
   },
 ]
+
+function NavTag({ tone, children }: { tone: "new" | "pro"; children: React.ReactNode }) {
+  return (
+    <span
+      className={cn(
+        "shrink-0 rounded-full px-1.5 text-[11px] font-semibold leading-[18px]",
+        tone === "new" ? "bg-soft text-soft-foreground" : "bg-highlight/20 text-foreground",
+      )}
+    >
+      {children}
+    </span>
+  )
+}
 
 function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePath()
@@ -169,7 +187,11 @@ function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
               aria-current={path === it.to ? "page" : undefined}
               className="rounded-lg px-3 py-1.5 text-sm text-muted-foreground transition-colors outline-none hover:bg-card/70 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-card aria-[current=page]:font-semibold aria-[current=page]:text-foreground aria-[current=page]:shadow-panel"
             >
-              {it.label}
+              <span className="flex items-center gap-1.5">
+                <span className="mr-auto truncate">{it.label}</span>
+                {isNew(it.since) && <NavTag tone="new">New</NavTag>}
+                {it.pro && <NavTag tone="pro">Pro</NavTag>}
+              </span>
             </Link>
           ))}
         </div>

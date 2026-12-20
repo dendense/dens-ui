@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Docs site
+- The docs sidebar marks items added in the current release with "New" and items of the Pro plan with "Pro". "New" follows the `since` version of each item, so it drops by itself on the next release.
+
 ## 1.0.0 · 2026-12-20
 
 The first stable release. The component APIs, token names and registry item names in this version are stable: from here on, a breaking change to any of them comes only with a major version and a migration note. Nothing in the components changed from 0.2.5, so upgrading needs no code changes.

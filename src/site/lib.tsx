@@ -66,3 +66,22 @@ export function useCopy(timeout = 1600) {
 
 export const REGISTRY_URL = "https://dendense.github.io/dens-ui/r"
 export const REPO_URL = "https://github.com/dendense/dens-ui"
+
+/** The released version of the kit. Bump it with package.json on each release. */
+export const VERSION = "1.0.0"
+
+function semver(v: string) {
+  return v.split(".").map((n) => Number(n) || 0)
+}
+
+/**
+ * A docs item is new when it was added in the current release, or after it
+ * and not yet released. When VERSION moves on, the label drops by itself.
+ */
+export function isNew(since?: string) {
+  if (!since) return false
+  const a = semver(since)
+  const b = semver(VERSION)
+  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]
+  return true
+}
