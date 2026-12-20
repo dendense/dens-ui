@@ -7,6 +7,7 @@ import { Link, REPO_URL, setTheme, usePath, useTheme } from "../lib"
 import { componentGroups, components } from "../catalog"
 import { GitHubIcon, Mark, ProName } from "./brand"
 import { BuyMeACoffee } from "./donate"
+import { useProMode } from "./pro-mode"
 
 function ThemeToggle() {
   const theme = useTheme()
@@ -24,6 +25,15 @@ const topLinks = [
   { to: "/blocks/dashboard", label: "Blocks", match: "/blocks" },
   { to: "/docs/theming", label: "Theming", match: "/docs/theming" },
   { to: "/pro", label: "Pro", match: "/pro" },
+]
+
+/** The top bar on the home page while Pro Mode is on: Pro items first, the free docs last. */
+const proLinks = [
+  { to: "/pro", label: "Overview", match: "/pro" },
+  { to: "/pro/storefront", label: "Templates", match: "/pro/storefront" },
+  { to: "/pro/form-kit", label: "Kits", match: "/pro/form-kit" },
+  { to: "/pro/effects-kit", label: "Effects", match: "/pro/effects-kit" },
+  { to: "/docs/installation", label: "Free docs", match: "/docs/" },
 ]
 
 /**
@@ -60,6 +70,8 @@ export function ProStrip() {
 
 export function TopBar() {
   const path = usePath()
+  const pro = useProMode() && path === "/"
+  const links = pro ? proLinks : topLinks
   const active = (m: string) =>
     m === "/docs/" ? path.startsWith("/docs/") && !path.startsWith("/docs/components") && !path.startsWith("/docs/theming") : path.startsWith(m)
   return (
@@ -67,22 +79,22 @@ export function TopBar() {
       <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-6 px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <Mark />
-          <span className="text-[17px] font-bold tracking-[-0.02em]">Dens-UI</span>
+          <span className="whitespace-nowrap text-[17px] font-bold tracking-[-0.02em]">{pro ? <ProName /> : "Dens-UI"}</span>
         </Link>
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
-          {topLinks.map((l) => (
+          {links.map((l) => (
             <Link
               key={l.to}
               to={l.to}
               aria-current={active(l.match) ? "page" : undefined}
-              className="rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-panel"
+              className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-card aria-[current=page]:text-foreground aria-[current=page]:shadow-panel"
             >
               {l.label}
             </Link>
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-1">
-          <span className="mr-2 hidden font-mono text-xs text-muted-foreground lg:inline">v0.2.5</span>
+          <span className="mr-2 hidden font-mono text-xs text-muted-foreground lg:inline">v1.0.0</span>
           <BuyMeACoffee />
           <ThemeToggle />
           <Button variant="ghost" size="icon" asChild>
