@@ -67,21 +67,39 @@ export function useCopy(timeout = 1600) {
 export const REGISTRY_URL = "https://dendense.github.io/dens-ui/r"
 export const REPO_URL = "https://github.com/dendense/dens-ui"
 
-/** The released version of the kit. Bump it with package.json on each release. */
-export const VERSION = "1.0.0"
+/** The released version of the kit, from package.json at build time. */
+export const VERSION = __VERSION__
+
+/** How long a docs item keeps its "New" label after the release that added it. */
+const NEW_FOR_MONTHS = 1
 
 function semver(v: string) {
   return v.split(".").map((n) => Number(n) || 0)
 }
 
+function compareVersions(a: string, b: string) {
+  const x = semver(a)
+  const y = semver(b)
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] - y[i]
+  return 0
+}
+
+/** YYYY-MM-DD plus whole calendar months; Jan 31 plus one month is Feb 28 (or 29). */
+function addMonths(day: string, months: number) {
+  const [y, m, d] = day.split("-").map(Number)
+  const last = new Date(Date.UTC(y, m - 1 + months + 1, 0)).getUTCDate()
+  return new Date(Date.UTC(y, m - 1 + months, Math.min(d, last))).toISOString().slice(0, 10)
+}
+
 /**
- * A docs item is new when it was added in the current release, or after it
- * and not yet released. When VERSION moves on, the label drops by itself.
+ * A docs item shows "New" for one month after the release that added it,
+ * counted from that release's date in CHANGELOG.md and checked on the day the
+ * site is built, so the label drops on the first GitHub Pages build after the
+ * month is up. An item whose release has no date yet (not released) is new.
  */
-export function isNew(since?: string) {
+export function isNew(since?: string, today: string = __BUILD_DATE__) {
   if (!since) return false
-  const a = semver(since)
-  const b = semver(VERSION)
-  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]
-  return true
+  const released = __RELEASES__[since]
+  if (!released) return compareVersions(since, VERSION) > 0
+  return today < addMonths(released, NEW_FOR_MONTHS)
 }
