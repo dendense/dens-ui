@@ -2,6 +2,7 @@ import * as React from "react"
 import { TooltipProvider } from "@/components/ui/tooltip"
 import { usePath } from "./lib"
 import { DocsLayout, Footer, ProStrip, TopBar } from "./parts/shell"
+import { useProMode } from "./parts/pro-mode"
 import { HomePage } from "./pages/home"
 import { ComponentPage, InstallationPage, IntroductionPage, NotFound, ThemingPage } from "./pages/docs"
 import { DesktopPage } from "./pages/desktop"
@@ -31,6 +32,7 @@ function Route({ path }: { path: string }) {
 
 export function App() {
   const path = usePath()
+  const pro = useProMode()
   React.useEffect(() => {
     window.scrollTo({ top: 0 })
   }, [path])
@@ -40,7 +42,7 @@ export function App() {
         <a href="#main" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus() }} className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-card focus:px-4 focus:py-2 focus:shadow-raised">
           Skip to content
         </a>
-        {path === "/" && <ProStrip />}
+        {path === "/" && !pro && <ProStrip />}
         <TopBar />
         <main id="main" tabIndex={-1} className="flex-1 outline-none">
           <Route path={path} />

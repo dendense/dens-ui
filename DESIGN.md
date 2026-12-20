@@ -387,6 +387,9 @@ Three motions over one spring. The spiral wraps photos round a vertical helix, 5
 ### Motion
 Overlays pop in over 180ms (4px rise, 0.97 scale) on `cubic-bezier(0.16, 1, 0.3, 1)` and leave over 120ms ease-in. With reduced motion every animation and transition collapses to 1ms.
 
+### Pro Mode (docs home page only)
+A switch above the home title turns the page into its Dens-UI Pro version and back. A dithered wave rolls in from the top-left corner: square 6px cells in an ordered Bayer 4×4 pattern, dense at the crest and thinning behind it, with a wobbling crest and faint ripples. Mars Green rolls Pro in, ink rolls it back out. Behind the crest the page is already the other version, revealed by a circle clip that grows from the corner just behind the densest cells (View Transitions); without that API the page switches at once under the wave, and under reduced motion it switches with no wave. The whole pass takes 1.5 s. In Pro Mode the radius drops to 8px, buttons and links turn ink, and Hermès Orange takes the brand role, so the wordmark reads "Dens-UI **Pro**". The switch keeps focus, a polite live region says the page changed, and leaving the home page turns Pro Mode off. The wave is site code written for this page, not the Pro DitherField.
+
 ## Do's and Don'ts
 
 ### Do:

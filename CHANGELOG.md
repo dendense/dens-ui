@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.0 · 2026-12-20
+
+The first stable release. The component APIs, token names and registry item names in this version are stable: from here on, a breaking change to any of them comes only with a major version and a migration note. Nothing in the components changed from 0.2.5, so upgrading needs no code changes.
+
+### Changed
+- Version 1.0.0 in `package.json`, the theme header (`dens-ui.css`, `theme.json`) and the README badge.
+
+### Docs site
+- **Pro Mode** on the home page: a switch above the title turns the page into its Dens-UI Pro version. A dithered wave in Mars Green rolls in from the top-left corner and the page behind it already shows the Pro templates and kits running live, pricing, and what every item includes, with a sharper, inkier look and Hermès Orange in the brand role. The top bar switches to the Pro items. Switching off rolls an ink wave back. Reduced motion switches without the wave, and leaving the home page turns Pro Mode off. The wave is drawn by the site (`src/site/parts/pro-mode.ts`); it is not Pro code.
+- Dens-UI Pro pages for the Form, Interaction, AI, Workspace and Effects kits and the AI Chat app, with live previews from the compiled demo.
+- The Pro overview separates app templates from component kits, each with its own live-preview switcher.
+- Pro pricing with a manual order form and rupiah prices, and a Pro offer strip above the home page top bar.
+- The site reloads once when a deploy has removed a lazily loaded chunk, instead of showing a blank page.
+
 ## 0.2.5 · 2026-12-13
 
 ### Changed

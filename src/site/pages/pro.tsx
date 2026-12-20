@@ -27,9 +27,9 @@ const MANUAL = !CHECKOUT_URL && !!ORDER_URL
 type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat" | "effects"
 
 const TRADING_CAPTION = "Live, compiled preview with synthetic prices and trades. Not financial advice. The source is not part of this site."
-const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
+export const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
 
-function LivePreview({
+export function LivePreview({
   view,
   title,
   height = 780,
@@ -137,9 +137,9 @@ function SourceNote() {
 
 /* ---------- showcase ---------- */
 
-type ShowcaseGroup = "templates" | "components"
+export type ShowcaseGroup = "templates" | "components"
 
-const SHOWCASE: { view: View; group: ShowcaseGroup; label: string; to: string; blurb: string; height: number }[] = [
+export const SHOWCASE: { view: View; group: ShowcaseGroup; label: string; to: string; blurb: string; height: number }[] = [
   { view: "store", group: "templates", label: "Storefront", to: "/pro/storefront", height: 820, blurb: "An online store: catalogue, product page, cart and checkout." },
   { view: "mail", group: "templates", label: "Mail", to: "/pro/mail", height: 760, blurb: "An email client with folders, threads, bulk actions and a composer." },
   { view: "files", group: "templates", label: "Files", to: "/pro/files", height: 760, blurb: "File storage with uploads, folders, a right-click menu and trash." },
@@ -206,6 +206,50 @@ export function ProShowcase({ group }: { group?: ShowcaseGroup }) {
 }
 
 /* ---------- overview ---------- */
+
+/** The two plans and the renewal note. Prices here must match the Pro strip and the order form. */
+export function ProPlans() {
+  return (
+    <>
+      <div className="grid max-w-[820px] gap-4 sm:grid-cols-2">
+        <Plan
+          name="Personal"
+          price="$49"
+          rupiah="Rp 499.000"
+          note="Launch price for the first buyers, then $79."
+          points={["1 developer", "Every template and component on this page", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
+        />
+        <Plan
+          name="Team"
+          price="$199"
+          rupiah="Rp 1.999.000"
+          note="For one team, one invoice."
+          points={["Up to 10 developers", "Every template and component on this page", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
+        />
+      </div>
+      <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
+        After two years you keep using every version you received. Another two years of updates costs $15, or Rp 149.000.
+      </p>
+    </>
+  )
+}
+
+/** What every Pro item comes with. */
+export function ProIncluded() {
+  return (
+    <Spec
+      rows={[
+        ["Your data, one place", "Each item takes one data-source object. The sample one shows the shape; replace it with calls to your API and the screens stay as they are."],
+        ["Every state", "Loading skeletons in the shape of the content, empty states that say what to do next, errors with a retry, and undo on actions that can be reversed."],
+        ["Light, dark and phones", "Colours come from the Dens-UI theme tokens, so both themes work without extra code. Every screen has its own phone layout, not a squeezed desktop one."],
+        ["Keyboard", "A sensible focus order, visible focus, arrow keys in lists and grids, and shortcuts where the app type calls for them, such as j and k in Mail."],
+        ["Built on the free kit", "Pro installs the free components it needs from the public registry, so fixes to Dens-UI reach your copy too. Music and Streaming run on the free Music Player and Video Player."],
+        ["Plain source", "React, TypeScript and Tailwind files in your repo. No runtime package to depend on; change anything."],
+      ]}
+    />
+  )
+}
+
 
 function Plan({
   name,
@@ -347,41 +391,14 @@ export function ProPage() {
         />
       </div>
       <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
-        Everything in Dens-UI v0.2.5 stays free under MIT. Pro only adds new work, so nothing you use today moves behind a paywall.
+        Everything in Dens-UI v1.0.0 stays free under MIT. Pro only adds new work, so nothing you use today moves behind a paywall.
       </p>
 
       <H2 id="included">What every item includes</H2>
-      <Spec
-        rows={[
-          ["Your data, one place", "Each item takes one data-source object. The sample one shows the shape; replace it with calls to your API and the screens stay as they are."],
-          ["Every state", "Loading skeletons in the shape of the content, empty states that say what to do next, errors with a retry, and undo on actions that can be reversed."],
-          ["Light, dark and phones", "Colours come from the Dens-UI theme tokens, so both themes work without extra code. Every screen has its own phone layout, not a squeezed desktop one."],
-          ["Keyboard", "A sensible focus order, visible focus, arrow keys in lists and grids, and shortcuts where the app type calls for them, such as j and k in Mail."],
-          ["Built on the free kit", "Pro installs the free components it needs from the public registry, so fixes to Dens-UI reach your copy too. Music and Streaming run on the free Music Player and Video Player."],
-          ["Plain source", "React, TypeScript and Tailwind files in your repo. No runtime package to depend on; change anything."],
-        ]}
-      />
+      <ProIncluded />
 
       <H2 id="pricing">Pricing</H2>
-      <div className="grid max-w-[820px] gap-4 sm:grid-cols-2">
-        <Plan
-          name="Personal"
-          price="$49"
-          rupiah="Rp 499.000"
-          note="Launch price for the first buyers, then $79."
-          points={["1 developer", "Every template and component on this page", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
-        />
-        <Plan
-          name="Team"
-          price="$199"
-          rupiah="Rp 1.999.000"
-          note="For one team, one invoice."
-          points={["Up to 10 developers", "Every template and component on this page", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
-        />
-      </div>
-      <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
-        After two years you keep using every version you received. Another two years of updates costs $15, or Rp 149.000.
-      </p>
+      <ProPlans />
       {MANUAL && (
         <p className="mt-3 max-w-[68ch] text-pretty text-muted-foreground">
           Orders are handled by hand for now. The order form asks for your plan and email, and payment details follow by email

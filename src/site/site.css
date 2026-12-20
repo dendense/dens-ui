@@ -50,3 +50,37 @@
 }
 
 .cq { container-type: inline-size; }
+
+/* ---- Pro Mode on the home page (src/site/parts/pro-mode.ts) ---- */
+/* The page goes sharper and inkier: smaller radii, ink buttons and links, and Hermès orange takes the brand role. */
+html[data-pro-mode] {
+  --radius: 0.5rem;
+  --brand: var(--highlight);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --ring: var(--highlight);
+}
+
+/* The dithered wave: cells drawn at 1 pixel each and scaled up without smoothing. */
+.pro-wave {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  image-rendering: pixelated;
+  view-transition-name: pro-wave;
+}
+
+/* During the switch the old page stays put and the new one is uncovered by a growing clip (set from script). */
+:root.pro-wave-vt::view-transition-old(root),
+:root.pro-wave-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+:root.pro-wave-vt::view-transition-group(pro-wave),
+:root.pro-wave-vt::view-transition-new(pro-wave),
+:root.pro-wave-vt::view-transition-old(pro-wave) {
+  animation: none;
+}
