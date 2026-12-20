@@ -107,37 +107,57 @@ export function TopBar() {
 
 type NavItem = { to: string; label: string; since?: string; pro?: boolean }
 
+/**
+ * Pro kits sit in the group of the component they lead with, after the free
+ * items; Pro app templates sit with the blocks. Each carries the "Pro" label.
+ */
+const proKits: Record<string, NavItem[]> = {
+  Actions: [
+    { to: "/pro/controls-kit", label: "Controls kit", since: "1.0.0", pro: true },
+    { to: "/pro/interaction-kit", label: "Interaction kit", since: "1.0.0", pro: true },
+    { to: "/pro/ai-kit", label: "AI kit", since: "1.0.0", pro: true },
+  ],
+  Forms: [
+    { to: "/pro/form-kit", label: "Form kit", since: "1.0.0", pro: true },
+    { to: "/pro/form-field", label: "Form Field", since: "1.0.0", pro: true },
+  ],
+  Display: [{ to: "/pro/display-set", label: "Display set", since: "1.0.0", pro: true }],
+  Media: [{ to: "/pro/effects-kit", label: "Effects kit", since: "1.0.0", pro: true }],
+  Navigation: [
+    { to: "/pro/smart-navbar", label: "Smart Navbar", since: "1.0.0", pro: true },
+    { to: "/pro/workspace-kit", label: "Workspace kit", since: "1.0.0", pro: true },
+  ],
+}
+
 const docsNav: { label: string; items: NavItem[] }[] = [
   {
     label: "Getting started",
     items: [
       { to: "/docs/introduction", label: "Introduction" },
       { to: "/docs/installation", label: "Installation" },
+      { to: "/pro", label: "Overview and pricing", pro: true },
       { to: "/docs/theming", label: "Theming" },
       { to: "/docs/desktop", label: "Desktop apps" },
     ],
   },
   ...componentGroups.map((g) => ({
     label: g.label,
-    items: g.slugs.map((s) => {
-      const c = components.find((x) => x.slug === s)!
-      return { to: `/docs/components/${s}`, label: c.name, since: c.since }
-    }),
+    items: [
+      ...g.slugs.map((s) => {
+        const c = components.find((x) => x.slug === s)!
+        return { to: `/docs/components/${s}`, label: c.name, since: c.since }
+      }),
+      ...(proKits[g.label] ?? []),
+    ],
   })),
   {
-    label: "Blocks",
+    label: "Blocks and templates",
     items: [
       { to: "/blocks/dashboard", label: "Dashboard" },
       { to: "/blocks/hero", label: "Hero" },
       { to: "/blocks/footer", label: "Footer" },
       { to: "/blocks/login", label: "Login" },
       { to: "/blocks/mobile", label: "Mobile" },
-    ],
-  },
-  {
-    label: "Pro",
-    items: [
-      { to: "/pro", label: "Overview and pricing" },
       { to: "/pro/trading-dashboard", label: "Trading dashboard", since: "0.2.5", pro: true },
       { to: "/pro/data-table", label: "Data table", since: "0.2.5", pro: true },
       { to: "/pro/storefront", label: "Storefront", since: "0.2.5", pro: true },
@@ -146,15 +166,6 @@ const docsNav: { label: string; items: NavItem[] }[] = [
       { to: "/pro/music", label: "Music", since: "0.2.5", pro: true },
       { to: "/pro/streaming", label: "Streaming", since: "0.2.5", pro: true },
       { to: "/pro/ai-chat-app", label: "AI Chat", since: "1.0.0", pro: true },
-      { to: "/pro/form-kit", label: "Form kit", since: "1.0.0", pro: true },
-      { to: "/pro/interaction-kit", label: "Interaction kit", since: "1.0.0", pro: true },
-      { to: "/pro/ai-kit", label: "AI kit", since: "1.0.0", pro: true },
-      { to: "/pro/workspace-kit", label: "Workspace kit", since: "1.0.0", pro: true },
-      { to: "/pro/effects-kit", label: "Effects kit", since: "1.0.0", pro: true },
-      { to: "/pro/controls-kit", label: "Controls kit", since: "1.0.0", pro: true },
-      { to: "/pro/form-field", label: "Form Field", since: "1.0.0", pro: true },
-      { to: "/pro/display-set", label: "Display set", since: "1.0.0", pro: true },
-      { to: "/pro/smart-navbar", label: "Smart Navbar", since: "1.0.0", pro: true },
     ],
   },
 ]

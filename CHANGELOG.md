@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Docs site
+- The docs sidebar has no separate Pro section any more: each Pro kit sits in the group of the component it leads with (Interaction and AI kits in Actions, Form kit in Forms, Effects kit in Media, Workspace kit in Navigation), the Pro app templates sit in "Blocks and templates", and "Overview and pricing" sits under Installation in Getting started.
 - The docs sidebar marks new items with "New" and items of the Pro plan with "Pro". "New" lasts one month from the release date of the version that added the item (from the headings in this file) and is checked when the site is built, so it drops on the first GitHub Pages build after that month.
 
 ## 1.0.0 · 2026-12-20
