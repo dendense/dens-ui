@@ -17,6 +17,12 @@ const DEMO_URL = import.meta.env.DEV ? "http://localhost:5193/" : "https://densl
 const DEMO_ORIGIN = new URL(DEMO_URL).origin
 /** Set when the Polar checkout is live. Until then the pricing shows that sales have not opened. */
 const CHECKOUT_URL: string | null = null
+/**
+ * Google Form for manual orders while there is no checkout. Buyers get payment details by email, so no account
+ * details ever go on this page.
+ */
+const ORDER_URL: string | null = "https://docs.google.com/forms/d/e/1FAIpQLSf24zSbvAYhQaNahQ7w8tbLN7SgogF_LKpcsdWprJl_sVUYCA/viewform"
+const MANUAL = !CHECKOUT_URL && !!ORDER_URL
 
 type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat"
 
@@ -196,11 +202,14 @@ export function ProShowcase() {
 function Plan({
   name,
   price,
+  rupiah,
   note,
   points,
 }: {
   name: string
   price: string
+  /** Price for buyers paying in rupiah. */
+  rupiah: string
   note: string
   points: string[]
 }) {
@@ -211,7 +220,10 @@ function Plan({
         <span className="font-mono text-[40px] font-semibold leading-none tracking-[-0.03em] tabular-nums">{price}</span>
         <span className="text-sm text-muted-foreground">one-time</span>
       </p>
-      <p className="mt-2 text-sm text-muted-foreground">{note}</p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        <span className="font-mono tabular-nums text-foreground">{rupiah}</span> when paying in rupiah
+      </p>
+      <p className="mt-1 text-sm text-muted-foreground">{note}</p>
       <ul className="mt-5 grid gap-2 text-sm">
         {points.map((p) => (
           <li key={p} className="flex gap-2.5">
@@ -225,6 +237,12 @@ function Plan({
           <Button asChild className="w-full">
             <a href={CHECKOUT_URL}>Buy {name}</a>
           </Button>
+        ) : ORDER_URL ? (
+          <Button asChild className="w-full">
+            <a href={ORDER_URL} target="_blank" rel="noreferrer">
+              Order {name} <ArrowUpRightIcon />
+            </a>
+          </Button>
         ) : (
           <p className="rounded-full bg-muted px-4 py-2 text-center text-sm font-medium text-muted-foreground">Checkout opens soon</p>
         )}
@@ -236,7 +254,7 @@ function Plan({
 const REGISTRY_SNIPPET = `{
   "registries": {
     "@dens-pro": {
-      "url": "<registry URL from your receipt>/r/{name}.json",
+      "url": "https://dens-pro-registry.denyfarras.workers.dev/r/{name}.json",
       "headers": { "Authorization": "Bearer \${DENS_PRO_TOKEN}" }
     }
   }
@@ -332,25 +350,45 @@ export function ProPage() {
         <Plan
           name="Personal"
           price="$49"
+          rupiah="Rp 499.000"
           note="Launch price for the first buyers, then $79."
           points={["1 developer", "Every template and component on this page", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
         />
         <Plan
           name="Team"
           price="$199"
+          rupiah="Rp 1.999.000"
           note="For one team, one invoice."
           points={["Up to 10 developers", "Every template and component on this page", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
         />
       </div>
       <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
-        After two years you keep using every version you received. Another two years of updates costs $15.
+        After two years you keep using every version you received. Another two years of updates costs $15, or Rp 149.000.
       </p>
+      {MANUAL && (
+        <p className="mt-3 max-w-[68ch] text-pretty text-muted-foreground">
+          Orders are handled by hand for now. The order form asks for your plan and email, and payment details follow by email
+          within one working day: bank transfer or QRIS in rupiah, or dollars for buyers outside Indonesia.
+        </p>
+      )}
 
       <H2 id="access">How you get it</H2>
       <ol className="grid max-w-[68ch] list-decimal gap-2 pl-5 text-pretty text-muted-foreground marker:font-mono marker:text-foreground">
-        <li>Buy a licence. The receipt has your licence key.</li>
-        <li>Connect your GitHub account to get read access to the private repo.</li>
-        <li>Or add the Pro registry to components.json, keep the key in .env.local as DENS_PRO_TOKEN, and install items with the shadcn CLI.</li>
+        {MANUAL ? (
+          <>
+            <li>Fill in the order form. Payment details reach your email within one working day.</li>
+            <li>
+              After you pay, your licence key and install steps arrive by email. Add your GitHub username to the form to also get
+              read access to the private repo.
+            </li>
+          </>
+        ) : (
+          <>
+            <li>Buy a licence. The receipt has your licence key.</li>
+            <li>Connect your GitHub account to get read access to the private repo.</li>
+          </>
+        )}
+        <li>Add the Pro registry to components.json, keep the key in .env.local as DENS_PRO_TOKEN, and install items with the shadcn CLI.</li>
       </ol>
       <div className="mt-5 grid max-w-[760px] gap-3">
         <CodeBlock code={REGISTRY_SNIPPET} lang="tsx" title="components.json" />
