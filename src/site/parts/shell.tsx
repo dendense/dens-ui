@@ -1,11 +1,11 @@
 import * as React from "react"
-import { MenuIcon, MoonIcon, SunIcon, XIcon } from "lucide-react"
+import { ArrowRightIcon, MenuIcon, MoonIcon, SunIcon, XIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Link, REPO_URL, setTheme, usePath, useTheme } from "../lib"
 import { componentGroups, components } from "../catalog"
-import { GitHubIcon, Mark } from "./brand"
+import { GitHubIcon, Mark, ProName } from "./brand"
 import { BuyMeACoffee } from "./donate"
 
 function ThemeToggle() {
@@ -25,6 +25,38 @@ const topLinks = [
   { to: "/docs/theming", label: "Theming", match: "/docs/theming" },
   { to: "/pro", label: "Pro", match: "/pro" },
 ]
+
+/**
+ * The Pro offer above the top bar, on the home page only. One ink strip and one link: the whole line goes to the
+ * Pro page, so the target is the full strip. Prices must match the plans on the Pro page.
+ */
+export function ProStrip() {
+  return (
+    <Link
+      to="/pro"
+      className="group block bg-foreground text-background outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+    >
+      <span className="mx-auto flex max-w-[1400px] items-center justify-center gap-x-3 px-4 py-2.5 text-[13px] leading-snug sm:px-6">
+        <span className="shrink-0 font-semibold">
+          <ProName />
+        </span>
+        <span className="min-w-0 text-background/75">
+          <span className="sm:hidden">
+            Templates and kits, <span className="whitespace-nowrap tabular-nums">from $49</span>
+          </span>
+          <span className="hidden sm:inline">
+            App templates and component kits on this same theme, from <span className="tabular-nums">$49</span> or{" "}
+            <span className="tabular-nums">Rp 499.000</span>
+          </span>
+        </span>
+        <span className="flex shrink-0 items-center gap-1 font-medium underline-offset-4 group-hover:underline">
+          See Pro
+          <ArrowRightIcon aria-hidden className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+        </span>
+      </span>
+    </Link>
+  )
+}
 
 export function TopBar() {
   const path = usePath()
