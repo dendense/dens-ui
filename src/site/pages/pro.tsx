@@ -137,40 +137,47 @@ function SourceNote() {
 
 /* ---------- showcase ---------- */
 
-const SHOWCASE: { view: View; label: string; to: string; blurb: string; height: number }[] = [
-  { view: "store", label: "Storefront", to: "/pro/storefront", height: 820, blurb: "An online store: catalogue, product page, cart and checkout." },
-  { view: "mail", label: "Mail", to: "/pro/mail", height: 760, blurb: "An email client with folders, threads, bulk actions and a composer." },
-  { view: "files", label: "Files", to: "/pro/files", height: 760, blurb: "File storage with uploads, folders, a right-click menu and trash." },
-  { view: "music", label: "Music", to: "/pro/music", height: 800, blurb: "A music app with albums, playlists, a library and a play queue." },
-  { view: "streaming", label: "Streaming", to: "/pro/streaming", height: 820, blurb: "A video app with seasons, resume and a next-episode countdown." },
-  { view: "chat", label: "AI Chat", to: "/pro/ai-chat-app", height: 780, blurb: "An assistant app with a chat list, model picker, search, export and settings." },
-  { view: "trading", label: "Trading", to: "/pro/trading-dashboard", height: 780, blurb: "A paper-trading screen with a chart, order panel and statistics." },
-  { view: "data-table", label: "Data table", to: "/pro/data-table", height: 720, blurb: "A data table with filters, selection, bulk actions and CSV export." },
-  { view: "forms", label: "Form kit", to: "/pro/form-kit", height: 820, blurb: "Combobox, date pickers, masked and number inputs, OTP, a range slider and a multi-step form." },
-  { view: "kit", label: "Interaction kit", to: "/pro/interaction-kit", height: 820, blurb: "Draggable sheets, toasts with undo, a context menu, an upload queue, shortcuts and animated tabs." },
-  { view: "ai", label: "AI kit", to: "/pro/ai-kit", height: 780, blurb: "A streaming chat for your own model and a command palette with nested pages." },
-  { view: "workspace", label: "Workspace kit", to: "/pro/workspace-kit", height: 820, blurb: "An app shell, a data grid for 100,000 rows, settings pages and a notification center." },
-  { view: "effects", label: "Effects kit", to: "/pro/effects-kit", height: 820, blurb: "Halftone and dithering filters for pictures, and dot grids and dithered fields for backgrounds." },
+type ShowcaseGroup = "templates" | "components"
+
+const SHOWCASE: { view: View; group: ShowcaseGroup; label: string; to: string; blurb: string; height: number }[] = [
+  { view: "store", group: "templates", label: "Storefront", to: "/pro/storefront", height: 820, blurb: "An online store: catalogue, product page, cart and checkout." },
+  { view: "mail", group: "templates", label: "Mail", to: "/pro/mail", height: 760, blurb: "An email client with folders, threads, bulk actions and a composer." },
+  { view: "files", group: "templates", label: "Files", to: "/pro/files", height: 760, blurb: "File storage with uploads, folders, a right-click menu and trash." },
+  { view: "music", group: "templates", label: "Music", to: "/pro/music", height: 800, blurb: "A music app with albums, playlists, a library and a play queue." },
+  { view: "streaming", group: "templates", label: "Streaming", to: "/pro/streaming", height: 820, blurb: "A video app with seasons, resume and a next-episode countdown." },
+  { view: "chat", group: "templates", label: "AI Chat", to: "/pro/ai-chat-app", height: 780, blurb: "An assistant app with a chat list, model picker, search, export and settings." },
+  { view: "trading", group: "templates", label: "Trading", to: "/pro/trading-dashboard", height: 780, blurb: "A paper-trading screen with a chart, order panel and statistics." },
+  { view: "data-table", group: "templates", label: "Data table", to: "/pro/data-table", height: 720, blurb: "A data table with filters, selection, bulk actions and CSV export." },
+  { view: "forms", group: "components", label: "Form kit", to: "/pro/form-kit", height: 820, blurb: "Combobox, date pickers, masked and number inputs, OTP, a range slider and a multi-step form." },
+  { view: "kit", group: "components", label: "Interaction kit", to: "/pro/interaction-kit", height: 820, blurb: "Draggable sheets, toasts with undo, a context menu, an upload queue, shortcuts and animated tabs." },
+  { view: "ai", group: "components", label: "AI kit", to: "/pro/ai-kit", height: 780, blurb: "A streaming chat for your own model and a command palette with nested pages." },
+  { view: "workspace", group: "components", label: "Workspace kit", to: "/pro/workspace-kit", height: 820, blurb: "An app shell, a data grid for 100,000 rows, settings pages and a notification center." },
+  { view: "effects", group: "components", label: "Effects kit", to: "/pro/effects-kit", height: 820, blurb: "Halftone and dithering filters for pictures, and dot grids and dithered fields for backgrounds." },
 ]
 
-/** Every Pro item behind one switcher, each running live from the compiled preview. */
-export function ProShowcase() {
-  const [view, setView] = React.useState<View>("store")
-  const it = SHOWCASE.find((x) => x.view === view)!
+/**
+ * Pro items behind one switcher, each running live from the compiled preview. Pass a group to show only the app
+ * templates or only the component kits; without one, every item is listed.
+ */
+export function ProShowcase({ group }: { group?: ShowcaseGroup }) {
+  const list = group ? SHOWCASE.filter((x) => x.group === group) : SHOWCASE
+  const [view, setView] = React.useState<View>(list[0].view)
+  const it = list.find((x) => x.view === view) ?? list[0]
+  const panelId = `pro-showcase-${React.useId().replace(/:/g, "")}`
   return (
     <div className="grid gap-4">
       <div
         role="tablist"
-        aria-label="Pro item to preview"
+        aria-label={group === "templates" ? "Template to preview" : group === "components" ? "Component kit to preview" : "Pro item to preview"}
         className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0"
       >
-        {SHOWCASE.map((x) => (
+        {list.map((x) => (
           <button
             key={x.view}
             type="button"
             role="tab"
             aria-selected={view === x.view}
-            aria-controls="pro-showcase-panel"
+            aria-controls={panelId}
             onClick={() => setView(x.view)}
             className="h-9 shrink-0 rounded-full px-4 text-sm font-semibold text-muted-foreground outline-none ring-1 ring-inset ring-border transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-selected:bg-foreground aria-selected:text-background aria-selected:ring-foreground"
           >
@@ -178,7 +185,7 @@ export function ProShowcase() {
           </button>
         ))}
       </div>
-      <div id="pro-showcase-panel" role="tabpanel" aria-label={it.label}>
+      <div id={panelId} role="tabpanel" aria-label={it.label}>
         <p className="mb-3 text-pretty text-[15px] text-muted-foreground">{it.blurb}</p>
         <LivePreview
           view={it.view}
@@ -279,17 +286,69 @@ export function ProPage() {
     <article>
       <PageHeader
         title={<ProName />}
-        lead="Complete apps built from the free Dens-UI kit: an online store, a mail client, file storage, a music app, a video streaming app, an AI assistant, a trading dashboard and a data table. Each one runs on sample data that you replace with your own API in one place, and already has the parts that take longest to get right: loading, empty and error states, dark mode, phone layouts and keyboard support. Pro also adds form, interaction, AI and workspace components the free kit does not have. You get the source and a licence to ship it in your products."
+        lead="Complete apps built from the free Dens-UI kit: an online store, a mail client, file storage, a music app, a video streaming app, an AI assistant, a trading dashboard and a data table. Each one runs on sample data that you replace with your own API in one place, and already has the parts that take longest to get right: loading, empty and error states, dark mode, phone layouts and keyboard support. Pro also adds form, interaction, AI, workspace and effects components the free kit does not have. You get the source and a licence to ship it in your products."
         className="mb-6"
       />
-      <div className="mb-10 flex flex-wrap gap-3">
+      <div className="mb-2 flex flex-wrap gap-3">
         <Button onClick={() => scrollToId("pricing")}>See pricing</Button>
-        <Button variant="outline" onClick={() => scrollToId("included")}>
-          What every item includes
+        <Button variant="outline" onClick={() => scrollToId("templates")}>
+          App templates
+        </Button>
+        <Button variant="outline" onClick={() => scrollToId("components")}>
+          Components
         </Button>
       </div>
 
-      <ProShowcase />
+      <H2 id="templates">App templates</H2>
+      <p className="mb-5 max-w-[68ch] text-pretty text-muted-foreground">
+        Complete apps to start a product from. The names, shops, songs and shows in the previews are fictional, and the sample audio and video were made for Dens-UI.
+      </p>
+      <ProShowcase group="templates" />
+      <div className="mt-8">
+        <Spec
+          rows={[
+            ["Storefront", <>Catalogue with filters and search, product page with gallery and options, cart, checkout and order confirmation.{detailLink("/pro/storefront")}</>],
+            ["Mail", <>Folders, search, bulk archive and delete with undo, threads, reply and forward, and a composer that saves drafts.{detailLink("/pro/mail")}</>],
+            ["Files", <>Grid and list views, breadcrumbs, right-click menu, move, rename, trash and restore, and uploads with progress.{detailLink("/pro/files")}</>],
+            ["Music", <>Shelves, search, albums, playlists, artists, a library and a play queue, on the free Music Player.{detailLink("/pro/music")}</>],
+            ["Streaming", <>Featured title, rows, seasons and episodes, resume, Skip intro and a next-episode countdown, on the free Video Player.{detailLink("/pro/streaming")}</>],
+            ["AI Chat", <>An assistant app for your own model: chat list, model picker, Ctrl or ⌘K search, Markdown export, and settings for instructions, memory, data and usage.{detailLink("/pro/ai-chat-app")}</>],
+            ["Trading dashboard", <>Watchlist, chart, order panel, open positions, journal and statistics on one screen, with a tab bar on phones.{detailLink("/pro/trading-dashboard")}</>],
+            ["Data table", <>Sorting, faceted filters, search, row selection with bulk actions, column visibility, pagination and CSV export.{detailLink("/pro/data-table")}</>],
+          ]}
+        />
+      </div>
+      <h3 id="trading-and-data" className="mb-3 mt-10 scroll-mt-24 text-[17px] font-semibold tracking-[-0.01em]">
+        Inside the trading dashboard
+      </h3>
+      <Spec
+        rows={[
+          ["Trading chart", "Candles in your theme colours, 12 drawing tools, draggable SL and TP lines, session shading and a candle countdown."],
+          ["Order panel", "Market, limit and stop orders with stop loss and take profit, lot size from % risk, and one-click position actions."],
+          ["Statistics and sessions", "Net profit, win rate, profit factor, drawdown, an equity curve, results per session, and a Tokyo, London and New York session clock."],
+        ]}
+      />
+
+      <H2 id="components">Components</H2>
+      <p className="mb-5 max-w-[68ch] text-pretty text-muted-foreground">
+        Single pieces for your own screens, installed one at a time. Each follows the Dens-UI tokens, works with the keyboard and
+        respects reduced motion.
+      </p>
+      <ProShowcase group="components" />
+      <div className="mt-8">
+        <Spec
+          rows={[
+            ["Form kit", <>Combobox and Multi-select, Tag Input, Date Picker and Date Range Picker, OTP Input, Number Input, Masked Input, Range Slider and Stepper.{detailLink("/pro/form-kit")}</>],
+            ["Interaction kit", <>Sheet with drag and snap points, Toast with undo and promises, Context Menu, Upload Queue, Hotkeys with a help dialog, Animated Tabs and Number Flow.{detailLink("/pro/interaction-kit")}</>],
+            ["AI kit", <>AI Chat with streamed Markdown replies, Stop, Retry, attachments and a conversation list, and a Command Palette with nested pages.{detailLink("/pro/ai-kit")}</>],
+            ["Workspace kit", <>App Shell with a resizable sidebar, a Data Grid for 100,000+ rows, ready Settings pages and a Notification Center.{detailLink("/pro/workspace-kit")}</>],
+            ["Effects kit", <>Halftone Dots, Halftone CMYK and Image Dithering for pictures, and Dither Field and Dot Grid for backgrounds, in your theme colours.{detailLink("/pro/effects-kit")}</>],
+          ]}
+        />
+      </div>
+      <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
+        Everything in Dens-UI v0.2.5 stays free under MIT. Pro only adds new work, so nothing you use today moves behind a paywall.
+      </p>
 
       <H2 id="included">What every item includes</H2>
       <Spec
@@ -302,50 +361,6 @@ export function ProPage() {
           ["Plain source", "React, TypeScript and Tailwind files in your repo. No runtime package to depend on; change anything."],
         ]}
       />
-
-      <H2 id="templates">App templates</H2>
-      <p className="mb-5 max-w-[68ch] text-pretty text-muted-foreground">
-        Complete apps to start a product from. The names, shops, songs and shows in the previews are fictional, and the sample audio and video were made for Dens-UI.
-      </p>
-      <Spec
-        rows={[
-          ["Storefront", <>Catalogue with filters and search, product page with gallery and options, cart, checkout and order confirmation.{detailLink("/pro/storefront")}</>],
-          ["Mail", <>Folders, search, bulk archive and delete with undo, threads, reply and forward, and a composer that saves drafts.{detailLink("/pro/mail")}</>],
-          ["Files", <>Grid and list views, breadcrumbs, right-click menu, move, rename, trash and restore, and uploads with progress.{detailLink("/pro/files")}</>],
-          ["Music", <>Shelves, search, albums, playlists, artists, a library and a play queue, on the free Music Player.{detailLink("/pro/music")}</>],
-          ["Streaming", <>Featured title, rows, seasons and episodes, resume, Skip intro and a next-episode countdown, on the free Video Player.{detailLink("/pro/streaming")}</>],
-          ["AI Chat", <>An assistant app for your own model: chat list, model picker, Ctrl or ⌘K search, Markdown export, and settings for instructions, memory, data and usage.{detailLink("/pro/ai-chat-app")}</>],
-        ]}
-      />
-
-      <H2 id="trading-and-data">Trading and data</H2>
-      <Spec
-        rows={[
-          ["Trading dashboard", <>Watchlist, chart, order panel, open positions, journal and statistics on one screen, with a tab bar on phones.{detailLink("/pro/trading-dashboard")}</>],
-          ["Trading chart", "Candles in your theme colours, 12 drawing tools, draggable SL and TP lines, session shading and a candle countdown."],
-          ["Order panel", "Market, limit and stop orders with stop loss and take profit, lot size from % risk, and one-click position actions."],
-          ["Statistics and sessions", "Net profit, win rate, profit factor, drawdown, an equity curve, results per session, and a Tokyo, London and New York session clock."],
-          ["Data table", <>Sorting, faceted filters, search, row selection with bulk actions, column visibility, pagination and CSV export.{detailLink("/pro/data-table")}</>],
-        ]}
-      />
-
-      <H2 id="components">Components</H2>
-      <p className="mb-5 max-w-[68ch] text-pretty text-muted-foreground">
-        Single pieces for your own screens, installed one at a time. Each follows the Dens-UI tokens, works with the keyboard and
-        respects reduced motion.
-      </p>
-      <Spec
-        rows={[
-          ["Form kit", <>Combobox and Multi-select, Tag Input, Date Picker and Date Range Picker, OTP Input, Number Input, Masked Input, Range Slider and Stepper.{detailLink("/pro/form-kit")}</>],
-          ["Interaction kit", <>Sheet with drag and snap points, Toast with undo and promises, Context Menu, Upload Queue, Hotkeys with a help dialog, Animated Tabs and Number Flow.{detailLink("/pro/interaction-kit")}</>],
-          ["AI kit", <>AI Chat with streamed Markdown replies, Stop, Retry, attachments and a conversation list, and a Command Palette with nested pages.{detailLink("/pro/ai-kit")}</>],
-          ["Workspace kit", <>App Shell with a resizable sidebar, a Data Grid for 100,000+ rows, ready Settings pages and a Notification Center.{detailLink("/pro/workspace-kit")}</>],
-          ["Effects kit", <>Halftone Dots, Halftone CMYK and Image Dithering for pictures, and Dither Field and Dot Grid for backgrounds, in your theme colours.{detailLink("/pro/effects-kit")}</>],
-        ]}
-      />
-      <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
-        Everything in Dens-UI v0.2.5 stays free under MIT. Pro only adds new work, so nothing you use today moves behind a paywall.
-      </p>
 
       <H2 id="pricing">Pricing</H2>
       <div className="grid max-w-[820px] gap-4 sm:grid-cols-2">
