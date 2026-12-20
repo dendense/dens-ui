@@ -136,6 +136,7 @@ const docsNav = [
       { to: "/pro/interaction-kit", label: "Interaction kit" },
       { to: "/pro/ai-kit", label: "AI kit" },
       { to: "/pro/workspace-kit", label: "Workspace kit" },
+      { to: "/pro/effects-kit", label: "Effects kit" },
     ],
   },
 ]
