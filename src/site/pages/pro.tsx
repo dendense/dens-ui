@@ -21,7 +21,7 @@ const CHECKOUT_URL: string | null = null
  * Google Form for manual orders while there is no checkout. Buyers get payment details by email, so no account
  * details ever go on this page.
  */
-const ORDER_URL: string | null = null
+const ORDER_URL: string | null = "https://docs.google.com/forms/d/e/1FAIpQLSf24zSbvAYhQaNahQ7w8tbLN7SgogF_LKpcsdWprJl_sVUYCA/viewform"
 const MANUAL = !CHECKOUT_URL && !!ORDER_URL
 
 type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat"
