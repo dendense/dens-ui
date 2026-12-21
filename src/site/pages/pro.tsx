@@ -250,7 +250,7 @@ export function ProPlans() {
           price="$199"
           rupiah="Rp 1.999.000"
           note="For one team, one invoice."
-          points={["Up to 10 developers", "Every template and component on this page", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
+          points={["Up to 5 developers", "Every template and component on this page", "Unlimited projects, client work and SaaS included", "2 years of updates", "Private repo access and a registry token"]}
         />
       </div>
       <p className="mt-4 max-w-[68ch] text-pretty text-muted-foreground">
