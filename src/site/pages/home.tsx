@@ -320,7 +320,7 @@ export function HomePage() {
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 id="home-pricing" className={sectionTitle}>One licence, every item</h2>
-                <p className={sectionLead}>Personal for one developer, Team for up to ten. Both cover every template and kit.</p>
+                <p className={sectionLead}>Personal for one developer, Team for up to five. Both cover every template and kit.</p>
               </div>
               <Button variant="outline" asChild>
                 <Link to="/pro">Licence and how you get it <ArrowRightIcon /></Link>
