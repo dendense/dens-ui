@@ -5,8 +5,9 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Link, REPO_URL, setTheme, usePath, useTheme } from "../lib"
 import { componentGroups, components } from "../catalog"
-import { GitHubIcon, Mark, ProName } from "./brand"
+import { Mark, ProName } from "./brand"
 import { BuyMeACoffee } from "./donate"
+import { GitHubLink } from "./github-stars"
 import { useProMode } from "./pro-mode"
 
 function ThemeToggle() {
@@ -97,11 +98,7 @@ export function TopBar() {
           <span className="mr-2 hidden font-mono text-xs text-muted-foreground lg:inline">v1.0.0</span>
           <BuyMeACoffee />
           <ThemeToggle />
-          <Button variant="ghost" size="icon" asChild>
-            <a href={REPO_URL} aria-label="Dens-UI on GitHub" target="_blank" rel="noreferrer">
-              <GitHubIcon />
-            </a>
-          </Button>
+          <GitHubLink />
         </div>
       </div>
     </header>
