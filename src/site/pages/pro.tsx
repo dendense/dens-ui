@@ -24,7 +24,7 @@ const CHECKOUT_URL: string | null = null
 const ORDER_URL: string | null = "https://docs.google.com/forms/d/e/1FAIpQLSf24zSbvAYhQaNahQ7w8tbLN7SgogF_LKpcsdWprJl_sVUYCA/viewform"
 const MANUAL = !CHECKOUT_URL && !!ORDER_URL
 
-type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat" | "effects" | "controls" | "display" | "navbar"
+type View = "trading" | "data-table" | "store" | "mail" | "files" | "music" | "streaming" | "forms" | "kit" | "ai" | "workspace" | "chat" | "effects" | "controls" | "display" | "navbar" | "glass"
 
 const TRADING_CAPTION = "Live, compiled preview with synthetic prices and trades. Not financial advice. The source is not part of this site."
 const SAMPLE_CAPTION = "Live, compiled preview with fictional sample data. The source is not part of this site."
@@ -178,6 +178,7 @@ export const SHOWCASE: { view: View; group: ShowcaseGroup; label: string; to: st
   { view: "controls", group: "components", label: "Controls kit", to: "/pro/controls-kit", height: 820, blurb: "Buttons that show their progress, select-all checkboxes, choice cards, saving switches and typed confirmations." },
   { view: "display", group: "components", label: "Display set", to: "/pro/display-set", height: 820, blurb: "Cards that open into a detail view, a swipeable stack, skeletons drawn from your layout and a fast masonry feed." },
   { view: "navbar", group: "components", label: "Smart Navbar", to: "/pro/smart-navbar", height: 820, blurb: "A navbar that hides on scroll down, returns on scroll up, turns solid after the hero and marks the section in view." },
+  { view: "glass", group: "components", label: "Glass kit", to: "/pro/glass-kit", height: 860, blurb: "Clear and frosted glass for panels, menus, sheets, dialogs and toasts, tinted so text stays readable over any picture." },
   { view: "effects", group: "components", label: "Effects kit", to: "/pro/effects-kit", height: 820, blurb: "Halftone and dithering filters for pictures, and dot grids and dithered fields for backgrounds." },
 ]
 
@@ -416,6 +417,7 @@ export function ProPage() {
             ["Form Field", <>Label, hint, error and character count wired to any control, error timing, an error summary and server errors on the right field.{detailLink("/pro/form-field")}</>],
             ["Display set", <>Expandable Card, Card Stack, Auto Skeleton and a virtualised Masonry Feed with optimistic saves.{detailLink("/pro/display-set")}</>],
             ["Smart Navbar", <>The free Navbar with hide on scroll, a look that changes after the hero, reading progress and scroll spy.{detailLink("/pro/smart-navbar")}</>],
+            ["Glass kit", <>Clear and frosted glass for panels and for the floating Pro components, with text that stays readable over any backdrop and an optional edge that bends the picture.{detailLink("/pro/glass-kit")}</>],
             ["Effects kit", <>Halftone Dots, Halftone CMYK and Image Dithering for pictures, and Dither Field and Dot Grid for backgrounds, in your theme colours.{detailLink("/pro/effects-kit")}</>],
           ]}
         />
@@ -1195,6 +1197,60 @@ export function SiteHeader({ hero }: { hero: React.RefObject<HTMLElement | null>
       ["Scroll spy", "useScrollSpy returns the section in view, for NavbarLink's active state."],
       ["Motion", "Only transform and opacity animate, and reduced motion drops the slide."],
       ["Install", "npx shadcn@latest add @dens-pro/smart-navbar"],
+    ] as [string, string][],
+  },
+  "glass-kit": {
+    title: "Glass kit",
+    lead: "Clear glass and frosted glass for the floating parts of an app and for panels over a picture, a map or a video. Both follow light and dark mode, and the tint keeps text readable whatever is behind it.",
+    view: "glass" as View,
+    height: 860,
+    usage: `/* globals.css, once, after dens-ui.css */
+@import "./components/dens-pro/glass-kit/glass.css";
+
+// app.tsx
+import { Glass, MaterialProvider } from "@/components/dens-pro/glass-kit/glass"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/dens-pro/sheet/sheet"
+import { ToastProvider } from "@/components/dens-pro/toast/toast"
+
+// One provider sets the material for every menu, sheet, dialog, toast and picker inside it.
+export function App({ children }: { children: React.ReactNode }) {
+  return (
+    <MaterialProvider material="frosted">
+      <ToastProvider>{children}</ToastProvider>
+    </MaterialProvider>
+  )
+}
+
+// A panel over a picture. refract bends the picture along the edge, like thick glass.
+export function NextFerry() {
+  return (
+    <Glass refract className="w-60 p-6">
+      <p className="text-sm text-muted-foreground">Next ferry</p>
+      <p className="text-4xl font-bold tabular-nums">18:40</p>
+    </Glass>
+  )
+}
+
+// Or choose per component. "solid" opts out of the provider.
+export function Timetable() {
+  return (
+    <Sheet>
+      <SheetTrigger>Timetable</SheetTrigger>
+      <SheetContent material="glass">
+        <SheetTitle>Evening sailings</SheetTitle>
+      </SheetContent>
+    </Sheet>
+  )
+}`,
+    spec: [
+      ["Glass", "Clear, so the shapes behind it still show. The Glass panel is almost free of blur; menus and dialogs blur more, because they open over text."],
+      ["Frosted", "A heavy blur and a fine grain, so only the colour behind it comes through."],
+      ["Edge bend", "The Glass panel can bend the picture along its edge. It is drawn in Chromium browsers; in others the edge is straight."],
+      ["Components", "Sheet, Toast, Context Menu, Filter Menu, Command Palette, Combobox and Multi-select, the date pickers, Confirm Dialog, Notification Bell and Upload Queue take a material prop. Smart Navbar has a frosted variant."],
+      ["One switch", "MaterialProvider sets the default for everything inside it, and a component's own prop wins. Without either, everything stays solid."],
+      ["Contrast", "With the default theme, main, muted and coloured text keep at least 4.5:1 over pure black and pure white."],
+      ["Access", "People who ask for less transparency or more contrast get the plain solid panel, and browsers without backdrop blur get a nearly opaque one."],
+      ["Install", "npx shadcn@latest add @dens-pro/glass-kit, then import glass.css once after dens-ui.css. The components above bring the kit with them."],
     ] as [string, string][],
   },
   "effects-kit": {
