@@ -351,6 +351,7 @@ Run counts per hour are stacked dots, one dot per three runs: done hours in Ink 
   - **Ink:** the rail colour.
   
   Active links get a 16 × 2 bar under the label. Below md, the links collapse into a menu.
+- **Glass and frosted glass (Pro):** theme-aware materials for floating parts, and for panels placed over a picture, a map or a video. Solid stays the default. Clear glass keeps the shapes behind it, frosted glass keeps only their colour. The tint carries the contrast: text holds 4.5:1 over pure black and pure white, so no scrim is needed. Never stack them for decoration or use them over a plain page, and give people who ask for less transparency the solid panel.
 - **Footer:** a panel or near-black ink at 40px radius, with link columns titled in 13px semibold.
   - **Sheet footer:** ends in a 1200 × 300 palette-sheet strip built from the same arc geometry (gap 16, R 48, rTail 48, which must stay ≤ H − R − yb).
 

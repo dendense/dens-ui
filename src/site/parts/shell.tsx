@@ -121,7 +121,10 @@ const proKits: Record<string, NavItem[]> = {
     { to: "/pro/form-kit", label: "Form kit", since: "1.0.0", pro: true },
     { to: "/pro/form-field", label: "Form Field", since: "1.0.0", pro: true },
   ],
-  Display: [{ to: "/pro/display-set", label: "Display set", since: "1.0.0", pro: true }],
+  Display: [
+    { to: "/pro/display-set", label: "Display set", since: "1.0.0", pro: true },
+    { to: "/pro/glass-kit", label: "Glass kit", since: "1.1.0", pro: true },
+  ],
   Media: [{ to: "/pro/effects-kit", label: "Effects kit", since: "1.0.0", pro: true }],
   Navigation: [
     { to: "/pro/smart-navbar", label: "Smart Navbar", since: "1.0.0", pro: true },
