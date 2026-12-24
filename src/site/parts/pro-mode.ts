@@ -1,11 +1,15 @@
 import * as React from "react"
 import { flushSync } from "react-dom"
+import { readPath } from "../lib"
 
 /*
  * Pro Mode for the docs home page. Switching it rolls a dithered wave in from the top-left corner; behind the wave the
  * page is already the Pro version. With the View Transitions API the new page is revealed by a circle clip that grows
  * with the wave, so old and new meet under the densest part of the crest. Without it the page switches at once under
  * the wave, and with reduced motion it switches without the wave.
+ *
+ * `?pro` in the address (https://dendense.github.io/dens-ui/?pro) opens the home page with Pro Mode already on, without
+ * the wave, so other sites can link to it.
  *
  * The wave is drawn here for the site only: an ordered (Bayer 4x4) dither of a travelling band, written from scratch.
  * It is not the Dens-UI Pro DitherField and shares no code with it.
@@ -33,9 +37,28 @@ export function useProMode() {
   )
 }
 
+const linked = () => new URLSearchParams(window.location.search).has("pro")
+
+/** Take `?pro` out of the address, so a reload or a copied link matches the page. */
+function unlink() {
+  if (!linked()) return
+  const url = new URL(window.location.href)
+  url.searchParams.delete("pro")
+  window.history.replaceState(window.history.state, "", url)
+}
+
+/** Turn Pro Mode on without the wave when the address asks for it. */
+export function openLinkedProMode() {
+  if (!on && linked()) apply(true)
+}
+
+// Before the first render, so the free page never flashes.
+if (readPath() === "/") openLinkedProMode()
+
 /** Leave Pro Mode without the wave, for example when the home page unmounts. */
 export function resetProMode() {
   if (on) apply(false)
+  if (readPath() !== "/") unlink()
 }
 
 const CELL = 6 // CSS pixels per dither cell
@@ -135,6 +158,7 @@ function runWave(canvas: HTMLCanvasElement, rgb: [number, number, number], done:
 /** Switch Pro Mode, with the wave unless the visitor asked for reduced motion. */
 export function setProMode(next: boolean) {
   if (next === on || busy) return
+  if (!next) unlink()
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     apply(next)
     return
