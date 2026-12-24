@@ -16,7 +16,7 @@ import { LoginBlock } from "../blocks/login"
 import { HeroPhoto, HeroSplit } from "../blocks/hero"
 import { DemoFrame, ProIncluded, ProPlans, ProShowcase, SHOWCASE } from "./pro"
 import { ProName } from "../parts/brand"
-import { resetProMode, setProMode, useProMode } from "../parts/pro-mode"
+import { openLinkedProMode, resetProMode, setProMode, useProMode } from "../parts/pro-mode"
 
 function InstallLine({ cmd = `npx shadcn@latest add ${REGISTRY_URL}/button.json` }: { cmd?: string }) {
   return (
@@ -162,7 +162,10 @@ export function HomePage() {
   const total = components.length
   const pro = useProMode()
   // Pro Mode belongs to the home page: leaving it puts the site back to the free kit.
-  React.useEffect(() => resetProMode, [])
+  React.useEffect(() => {
+    openLinkedProMode()
+    return resetProMode
+  }, [])
   return (
     <div>
       {/* First viewport */}

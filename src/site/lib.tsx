@@ -1,13 +1,18 @@
 import * as React from "react"
 
 /* ---------- hash router (works on GitHub Pages without 404 tricks) ---------- */
-function readPath() {
+export function readPath() {
   const h = window.location.hash.replace(/^#/, "")
   return h.startsWith("/") ? h : "/"
 }
 function subscribe(cb: () => void) {
   window.addEventListener("hashchange", cb)
-  return () => window.removeEventListener("hashchange", cb)
+  // Going back to an address with another query (`?pro`) fires no hashchange, only popstate.
+  window.addEventListener("popstate", cb)
+  return () => {
+    window.removeEventListener("hashchange", cb)
+    window.removeEventListener("popstate", cb)
+  }
 }
 export function usePath() {
   return React.useSyncExternalStore(subscribe, readPath, () => "/")
