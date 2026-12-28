@@ -40,7 +40,7 @@ export function useSnow() {
   return { available: !reduced, on: on && !reduced, toggle }
 }
 
-/** Christmas red and green: a plain red button while it snows, a green flake in a red rim when it does not. */
+/** Christmas red and white: a white flake on red while it snows, a red flake on white when it does not. */
 export function SnowButton({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   return (
     <button
@@ -49,7 +49,7 @@ export function SnowButton({ on, onToggle }: { on: boolean; onToggle: () => void
       aria-label="Snow"
       title={on ? "Stop the snow" : "Let it snow"}
       onClick={onToggle}
-      className="grid size-11 shrink-0 place-items-center rounded-full border-[3px] border-[#c1272d] bg-card text-[#14713d] shadow-panel transition-colors outline-none hover:bg-[#c1272d]/10 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-pressed:border-transparent aria-pressed:bg-[#c1272d] aria-pressed:text-white aria-pressed:hover:bg-[#a81f25] dark:border-[#d9383e] dark:text-[#4fc17f] dark:aria-pressed:border-transparent dark:aria-pressed:text-white"
+      className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-[#c1272d] shadow-panel transition-colors outline-none hover:bg-[#fbeaea] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background aria-pressed:bg-[#c1272d] aria-pressed:text-white aria-pressed:hover:bg-[#a81f25]"
     >
       <SnowflakeIcon aria-hidden className="size-[18px]" />
     </button>
