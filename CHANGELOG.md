@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Docs site
+- Snow falls behind the first screen of the home page (three.js, `src/site/parts/snow-scene.ts`). Flakes have real depth, the nearest show six arms, and moving the mouse sideways pushes the air. They fade behind text so it stays readable. The snowflake button next to Pro Mode turns the snow off and the choice is remembered; reduced motion shows no snow.
 - `?pro` in the address (`https://dendense.github.io/dens-ui/?pro`) opens the home page with Pro Mode already on.
 - The docs sidebar has no separate Pro section any more: each Pro kit sits in the group of the component it leads with (Interaction and AI kits in Actions, Form kit in Forms, Effects kit in Media, Workspace kit in Navigation), the Pro app templates sit in "Blocks and templates", and "Overview and pricing" sits under Installation in Getting started.
 - The docs sidebar marks new items with "New" and items of the Pro plan with "Pro". "New" lasts one month from the release date of the version that added the item (from the headings in this file) and is checked when the site is built, so it drops on the first GitHub Pages build after that month.

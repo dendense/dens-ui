@@ -16,6 +16,7 @@ import { LoginBlock } from "../blocks/login"
 import { HeroPhoto, HeroSplit } from "../blocks/hero"
 import { DemoFrame, ProIncluded, ProPlans, ProShowcase, SHOWCASE } from "./pro"
 import { ProName } from "../parts/brand"
+import { Snow, SnowButton, useSnow } from "../parts/snow"
 import { openLinkedProMode, resetProMode, setProMode, useProMode } from "../parts/pro-mode"
 
 function InstallLine({ cmd = `npx shadcn@latest add ${REGISTRY_URL}/button.json` }: { cmd?: string }) {
@@ -69,7 +70,7 @@ function SheetCard() {
 function ProModeToggle() {
   const pro = useProMode()
   return (
-    <div className="mb-8 flex w-fit items-center gap-3 rounded-full bg-card py-1.5 pl-4 pr-1.5 shadow-panel ring-1 ring-border">
+    <div className="flex w-fit items-center gap-3 rounded-full bg-card py-1.5 pl-4 pr-1.5 shadow-panel ring-1 ring-border">
       <Label htmlFor="pro-mode" className="text-sm font-semibold">
         Pro Mode
       </Label>
@@ -93,7 +94,7 @@ function ProHero() {
       <h1 className="text-[clamp(56px,9vw,96px)] font-bold leading-[0.92] tracking-[-0.04em]">
         <ProName />
       </h1>
-      <p className="mt-6 text-pretty text-[19px] leading-relaxed text-muted-foreground">
+      <p data-snow-quiet className="mt-6 text-pretty text-[19px] leading-relaxed text-muted-foreground">
         Eight app templates and five component kits on the same theme. Each template runs on sample data that you swap for
         your API in one place, with loading, empty and error states, dark mode, phone layouts and keyboard support already
         done. One-time licence, plain source in your repo.
@@ -110,7 +111,7 @@ function ProHero() {
             Back to the free kit
           </Button>
         </div>
-        <p className="text-[14px] text-muted-foreground">
+        <p data-snow-quiet className="w-fit text-[14px] text-muted-foreground">
           From <span className="font-semibold tabular-nums text-foreground">$49</span> or{" "}
           <span className="font-semibold tabular-nums text-foreground">Rp 499.000</span>, with two years of updates.
         </p>
@@ -161,6 +162,7 @@ export function HomePage() {
   const [pair, setPair] = React.useState(0)
   const total = components.length
   const pro = useProMode()
+  const snow = useSnow()
   // Pro Mode belongs to the home page: leaving it puts the site back to the free kit.
   React.useEffect(() => {
     openLinkedProMode()
@@ -169,9 +171,14 @@ export function HomePage() {
   return (
     <div>
       {/* First viewport */}
+      <div className="relative isolate overflow-hidden">
+      {snow.on && <Snow />}
       <section className="mx-auto grid max-w-[1400px] items-center gap-12 px-4 pb-20 pt-12 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:gap-16 lg:pt-16 xl:grid-cols-[minmax(0,1fr)_600px]">
         <div className="max-w-xl">
-          <ProModeToggle />
+          <div className="mb-8 flex items-center gap-2">
+            <ProModeToggle />
+            {snow.available && <SnowButton on={snow.on} onToggle={snow.toggle} />}
+          </div>
           {pro ? (
             <ProHero />
           ) : (
@@ -179,7 +186,7 @@ export function HomePage() {
           <h1 className="text-[clamp(56px,9vw,96px)] font-bold leading-[0.92] tracking-[-0.04em]">
             Dens<span className="text-brand">-</span>UI
           </h1>
-          <p className="mt-6 text-pretty text-[19px] leading-relaxed text-muted-foreground">
+          <p data-snow-quiet className="mt-6 text-pretty text-[19px] leading-relaxed text-muted-foreground">
             {total} React components and a theme you copy into your project, not a package you depend on.
             Mars Green, one orange accent, soft light panels and a near-black dark mode. Built on Radix and
             Tailwind v4, and installable with the shadcn CLI.
@@ -198,6 +205,7 @@ export function HomePage() {
             </div>
             <Link
               to="/pro"
+              data-snow-quiet
               className="group w-fit text-pretty rounded-sm text-[14px] text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="font-semibold text-foreground"><ProName /></span>: app templates, a trading dashboard, and form, interaction, AI, workspace and effects kits
@@ -215,7 +223,7 @@ export function HomePage() {
         <div className="w-full">
           <PaletteSheet pair={pair} topSlot={<SheetCard />} />
           <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Palette pairing">
-            <span className="mr-1 text-[13px] text-muted-foreground">Pairings from the sheet:</span>
+            <span data-snow-quiet className="mr-1 text-[13px] text-muted-foreground">Pairings from the sheet:</span>
             {sheetPairs.map((p, i) => (
               <button
                 key={p.accent.name}
@@ -232,12 +240,13 @@ export function HomePage() {
               </button>
             ))}
           </div>
-          <p className="mt-2 text-[13px] text-muted-foreground">
+          <p data-snow-quiet className="mt-2 text-[13px] text-muted-foreground">
             The theme ships Mars Green with Mint and Hermès orange; the other pairings are the reference sheets, kept as supporting colors.
           </p>
         </div>
         )}
       </section>
+      </div>
 
       {/* The kit at work, or the Pro templates */}
       {pro ? (
